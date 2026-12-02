@@ -2,3 +2,7 @@ gcloud/
 raycast/
 
 uv/uv-receipt.json
+
+gh/hosts.yml
+gh/github-revovery-codes.txt
+opencode/service.json
