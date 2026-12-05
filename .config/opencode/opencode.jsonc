@@ -37,11 +37,11 @@
   "default_agent": "plan",
   "plugins": [
     "opencode-subagent-statusline",
+    "@dietrichgebert/ponytail"
   ],
   "experimental": {
     "todo": true
   },
-  "shell": "zsh",
   "mcp": {
     "servers": {
       // "producer-pal": {
