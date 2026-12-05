@@ -1,6 +1,6 @@
+-- lazygit: フローティングペインで開く
 ---@diagnostic disable: undefined-global
 
--- lazygit: フローティングペインで開く。キーの割り当てはkeys.lua
 local exec_env = require("actions.env")
 
 rex.action({
@@ -9,13 +9,11 @@ rex.action({
 	category = "Tools",
 	run = function(ctx)
 		-- フォーカス中ペインの実行中プログラムのcwdで開く(取れなければhome)
-		local home = os.getenv("HOME")
-		local cwd
+		local home = os.getenv("HOME") or ""
+		local cwd = home
 		local p = rex.block.call("com.superlogical.terminal", "process", { block_id = ctx.block_id })
 		if p and p.foreground and p.foreground.cwd then
 			cwd = p.foreground.cwd
-		else
-			cwd = home
 		end
 
 		-- git管理下か判定(exec環境はactions/env.lua)。gitが実行できないときは素のlazygit。

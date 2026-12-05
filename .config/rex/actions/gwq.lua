@@ -1,6 +1,6 @@
+-- gwq: ワークスペース(セッション)を開く
 ---@diagnostic disable: undefined-global
 
--- gwq: ワークスペース(セッション)を開く。キーの割り当てはkeys.lua
 local exec_env = require("actions.env")
 
 rex.action({
