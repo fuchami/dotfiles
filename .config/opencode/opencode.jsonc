@@ -40,7 +40,8 @@
     "@dietrichgebert/ponytail"
   ],
   "experimental": {
-    "todo": true
+    "todo": true,
+    "mcp_skills": true
   },
   "mcp": {
     "servers": {
@@ -53,5 +54,8 @@
       //   ]
       // }
     }
-  }
+  },
+  "disabled_providers": [
+    "opencode"
+  ]
 }
