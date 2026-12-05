@@ -1,6 +1,8 @@
 ---@diagnostic disable: undefined-global
 
 -- lazygit: フローティングペインで開く。キーの割り当てはkeys.lua
+local exec_env = require("actions.env")
+
 rex.action({
 	name = "lazygit_popup",
 	title = "lazygit: フローティングペインで開く",
@@ -16,24 +18,14 @@ rex.action({
 			cwd = home
 		end
 
-		-- 判定はサーバープロセス環境で動くので.zshrc由来のPATH等が無い。
-		-- clear_envで素の環境を作り、必要最小限のenvを渡す(actions/gwq.luaと同じ)
-		local r, werr = rex.exec({ "git", "-C", cwd, "rev-parse", "--is-inside-work-tree" }, {
-			clear_env = true,
-			env = {
-				HOME = home,
-				XDG_CONFIG_HOME = home .. "/.config",
-				PATH = home .. "/.local/share/mise/shims:/usr/bin:/bin:/usr/sbin:/sbin",
-			},
-		})
-		local command
-		if r and r.ok and r.stdout:find("true") then
-			command = { "lazygit" }
-		elseif cwd == home or cwd:sub(1, #home + 1) == home .. "/" then
+		-- git管理下か判定(exec環境はactions/env.lua)。gitが実行できないときは素のlazygit。
+		-- 非リポジトリでもrは返る(exit 128・stdout空)ので、rの有無で判定不能と非リポジトリを区別する
+		local r = rex.exec({ "git", "-C", cwd, "rev-parse", "--is-inside-work-tree" }, exec_env)
+		local in_home = cwd == home or cwd:sub(1, #home + 1) == home .. "/"
+		local command = { "lazygit" }
+		if r and in_home and not r.stdout:find("true") then
 			-- home配下で実リポジトリがない=dotfiles(yadm)。yadmがGIT_WORK_TREE=homeを設定したサブシェルで開く
 			command = { "yadm", "enter", "lazygit" }
-		else
-			command = { "lazygit" }
 		end
 
 		rex.session.new_layer({

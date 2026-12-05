@@ -6,6 +6,7 @@
 | ファイル | 役割 |
 | --- | --- |
 | `init.lua` | 入口。require一式とrex-navigator.nvim（Neovim⇔Rexペイン移動連動）の組み込みのみ |
+| `actions/env.lua` | アクション共通の`rex.exec`用環境（clear_env+mise shimsのPATH） |
 | `actions/gwq.lua` | `gwq_open`アクション（ワークスペース一覧からセッションを開く） |
 | `actions/lazygit.lua` | `lazygit_popup`アクション（フローティングペインでlazygitを開く） |
 | `keys.lua` | 全`rex.bind`（ctrl+qプレフィックスほか） |
