@@ -61,7 +61,7 @@ rex keymap         # 読み込み済みバインド一覧
 | キー       | 動作                                                                                       |
 |------------|--------------------------------------------------------------------------------------------|
 | `cmd+g`    | **lazygit**: フローティングペインで開く（フォーカス中ペインのcwd。終了で自動的に閉じる）。cwdがgitリポジトリ外の`$HOME`配下なら`yadm enter lazygit`でdotfilesを開く   |
-| `ctrl+hjl` | ペイン移動。Neovimがフォーカス中ならNeovimウィンドウへフォワード（rex-navigator.nvim連携） |
+| `ctrl+hjkl` | ペイン移動。Neovimがフォーカス中ならNeovimウィンドウへフォワード（rex-navigator.nvim連携） |
 
 ---
 
