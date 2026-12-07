@@ -39,7 +39,6 @@ rex keymap         # 読み込み済みバインド一覧
 | `ctrl+q -`       | 下に分割                                      |
 | `ctrl+q shift+\` | 右に分割（`ctrl+q \`でも同じ）                |
 | `ctrl+q [`       | コピーモードに入る                            |
-| `ctrl+q g`       | Go to Directory（ディレクトリを選んで新規タブで開く） |
 | `ctrl+q h` `j` `k` `l` | ペインのフォーカス移動（herdrのprefix+hjklと同じ） |
 | `ctrl+q shift+h` `j` `k` `l` | ペインを左 / 下 / 上 / 右へ移動 |
 | `ctrl+q r`       | リサイズモードに入る（下記）                  |
@@ -116,7 +115,7 @@ rex keymap         # 読み込み済みバインド一覧
 | `alt+shift+cmd+←↑→↓` | ペインの入れ替え |
 | `shift+cmd+enter` | ズーム（最大化 / 復元） |
 | `alt+cmd+enter` / `alt+cmd+m` | フローティング化 / フロート最小化 |
-| `cmd+p` | Go To Anything（`pane.go_to`。現stable版では未対応で、`ctrl+q g`はGo to Directoryに割り当て済み） |
+| `cmd+p` | Go To Anything（`pane.go_to`。現stable版では未対応） |
 | `shift+cmd+g` | ディレクトリを指定して新規タブ |
 | `ctrl+cmd+i` | カーソル位置にパスを挿入 |
 | `cmd+y` | Quick Look（ホバー中のリンク・ファイルをプレビュー） |

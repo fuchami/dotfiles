@@ -16,7 +16,6 @@ rex.bind("ctrl+q>-", "pane.split", { direction = "down" })
 rex.bind("ctrl+q>shift+\\", "pane.split", { direction = "right" })
 rex.bind("ctrl+q>\\", "pane.split", { direction = "right" })
 rex.bind("ctrl+q>[", "pane.copy_mode.enter")
-rex.bind("ctrl+q>g", "pane.go_to_directory")
 
 -- focus panes
 rex.bind("ctrl+q>h", "pane.focus.left")
