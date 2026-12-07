@@ -137,7 +137,8 @@ local function extract(screen)
 	collect(uuid, nil, "uuid")
 	collect("Qm" .. string.rep("[%a%d]", 44), nil, "ipfs")
 
-	-- shaだけはrestから除かない。0xdeadbeefのような表記で後続のaddressが全体を取れるようにするため
+	-- shaだけはrestから除かない。0xdeadbeefのような表記で後続のaddressが全体を取れるようにするため。
+	-- その代わり、40文字超のランは40文字目以降が候補の外側に残るため、その中の数字からnumber候補が漏れて出ることがある(許容)
 	collect("[0-9a-f]+", function(w)
 		-- 40文字を超えるラン(sha256sumやSHA-256形式のgit log)は先頭40文字を取る(WezTermの{7,40}と同じく左端からのマッチ)
 		if #w >= 7 then
