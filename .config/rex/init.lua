@@ -24,3 +24,12 @@ end)
 if not ok then
 	rex.log("warn", "rex-navigator not loaded: " .. tostring(err))
 end
+
+-- reviewr.nvim
+local reviewr_plugin = data .. "/nvim/lazy/reviewr.nvim"
+local reviewr_ok, reviewr_err = pcall(function()
+	dofile(reviewr_plugin .. "/rex/reviewr/init.lua").setup()
+end)
+if not reviewr_ok then
+	rex.log("warn", "reviewr not loaded: " .. tostring(reviewr_err))
+end
