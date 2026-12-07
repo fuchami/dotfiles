@@ -5,15 +5,13 @@ document: https://www.superlogical.com/rex/docs/customize/config
 ## ファイル構成
 
 
-| ファイル | 役割 |
-| --- | --- |
-| `init.lua` | 入口。require一式とrex-navigator.nvim（Neovim⇔Rexペイン移動連動）の組み込みのみ |
-| `actions/env.lua` | アクション共通の`rex.exec`用環境（clear_env+mise shimsのPATH。loginシェルのPATHはアクション内のexecに届かないため必要） |
-| `actions/gwq.lua` | `gwq_open`アクション（ワークスペース一覧からセッションを開く） |
-| `actions/lazygit.lua` | `lazygit_popup`アクション（フローティングペインでlazygitを開く） |
-| `actions/quick_select/` | `quick_select`（画面テキストを選んでコピー）/ `quick_select_open`（URLを開く）アクション。WezTerm相当のQuick Select。`init.lua`=アクション登録、`extract.lua`=抽出ロジック（rex非依存） |
-| `actions/quick_select/extract_test.lua` | 抽出ロジックのfixtureテスト。`lua` で実行する |
-| `keys.lua` | 全`rex.bind`（ctrl+qプレフィックスほか） |
+| ファイル                | 役割                                                                                                                  |
+|-------------------------|-----------------------------------------------------------------------------------------------------------------------|
+| `init.lua`              | 入口。require一式とrex-navigator.nvim（Neovim⇔Rexペイン移動連動）の組み込みのみ                                       |
+| `actions/gwq.lua`       | `gwq_open`アクション（ワークスペース一覧からセッションを開く）                                                        |
+| `actions/lazygit.lua`   | `lazygit_popup`アクション（フローティングペインでlazygitを開く）                                                      |
+| `actions/quick_select/` | `quick_select`（画面テキストを選んでコピー）/ `quick_select_open`（URLを開く）アクション。WezTerm相当のQuick Select。 |
+| `keys.lua`              | 全`rex.bind`（ctrl+qプレフィックスほか）                                                                              |
 
 設定を変えたら反映・確認は:
 
@@ -32,40 +30,40 @@ rex keymap         # 読み込み済みバインド一覧
 ### ctrl+q Prefix
 
 
-| キー             | 動作                                          |
-|------------------|-----------------------------------------------|
-| `ctrl+q x`       | ペインを閉じる                                |
-| `ctrl+q z`       | ペインのzoom（最大化 / 復元）                 |
-| `ctrl+q -`       | 下に分割                                      |
-| `ctrl+q shift+\` | 右に分割（`ctrl+q \`でも同じ）                |
-| `ctrl+q [`       | コピーモードに入る                            |
-| `ctrl+q h` `j` `k` `l` | ペインのフォーカス移動（herdrのprefix+hjklと同じ） |
-| `ctrl+q shift+h` `j` `k` `l` | ペインを左 / 下 / 上 / 右へ移動 |
-| `ctrl+q r`       | リサイズモードに入る（下記）                  |
-| `ctrl+q s`       | セッションをリネーム                          |
-| `ctrl+q space`   | **Quick Select**: 画面のURL・パス・ハッシュなどを選んでコピー(WezTerm相当のパターン) |
-| `ctrl+q u`       | **Quick Select**: URLを選んでブラウザで開く                   |
-| `ctrl+q o`       | **gwq**: ワークスペース一覧から選んで開く     |
+| キー                         | 動作                                                                                 |
+|------------------------------|--------------------------------------------------------------------------------------|
+| `ctrl+q x`                   | ペインを閉じる                                                                       |
+| `ctrl+q z`                   | ペインのzoom（最大化 / 復元）                                                        |
+| `ctrl+q -`                   | 下に分割                                                                             |
+| `ctrl+q shift+\`             | 右に分割（`ctrl+q \`でも同じ）                                                       |
+| `ctrl+q [`                   | コピーモードに入る                                                                   |
+| `ctrl+q h` `j` `k` `l`       | ペインのフォーカス移動（herdrのprefix+hjklと同じ）                                   |
+| `ctrl+q shift+h` `j` `k` `l` | ペインを左 / 下 / 上 / 右へ移動                                                      |
+| `ctrl+q r`                   | リサイズモードに入る（下記）                                                         |
+| `ctrl+q s`                   | セッションをリネーム                                                                 |
+| `ctrl+q space`               | **Quick Select**: 画面のURL・パス・ハッシュなどを選んでコピー(WezTerm相当のパターン) |
+| `ctrl+q u`                   | **Quick Select**: URLを選んでブラウザで開く                                          |
+| `ctrl+q o`                   | **gwq**: ワークスペース一覧から選んで開く                                            |
 
 
 ### リサイズモード（`ctrl+q r`で開始）
 
 
-| キー | 動作 |
-| --- | --- |
-| `h` `j` `k` `l` | 左 / 下 / 上 / 右へ5%リサイズ |
-| `shift+h` `shift+j` `shift+k` `shift+l` | 同じく10% |
-| `enter` / `esc` | モードを抜ける |
+| キー                                    | 動作                          |
+|-----------------------------------------|-------------------------------|
+| `h` `j` `k` `l`                         | 左 / 下 / 上 / 右へ5%リサイズ |
+| `shift+h` `shift+j` `shift+k` `shift+l` | 同じく10%                     |
+| `enter` / `esc`                         | モードを抜ける                |
 
 モード中はexclusive（他のキー入力は端末へ渡らない）。
 
 ### 直接キー（プレフィックスなし）
 
 
-| キー       | 動作                                                                                       |
-|------------|--------------------------------------------------------------------------------------------|
-| `cmd+g`    | **lazygit**: フローティングペインで開く（フォーカス中ペインのcwd。終了で自動的に閉じる）。cwdがgitリポジトリ外の`$HOME`配下なら`yadm enter lazygit`でdotfilesを開く   |
-| `ctrl+hjkl` | ペイン移動。Neovimがフォーカス中ならNeovimウィンドウへフォワード（rex-navigator.nvim連携） |
+| キー        | 動作                                                                                                               |
+|-------------|--------------------------------------------------------------------------------------------------------------------|
+| `cmd+g`     | **lazygit**: フローティングペインで開く。cwdがgitリポジトリ外の`$HOME`配下なら`yadm enter lazygit`でdotfilesを開く |
+| `ctrl+hjkl` | ペイン移動。Neovimがフォーカス中ならNeovimウィンドウへフォワード（rex-navigator.nvim連携）                         |
 
 ---
 

@@ -1,8 +1,6 @@
 -- lazygit: フローティングペインで開く
 ---@diagnostic disable: undefined-global
 
-local exec_env = require("actions.env")
-
 rex.action({
 	name = "lazygit_popup",
 	title = "lazygit: フローティングペインで開く",
@@ -16,9 +14,9 @@ rex.action({
 			cwd = p.foreground.cwd
 		end
 
-		-- git管理下か判定(exec環境はactions/env.lua)。gitが実行できないときは素のlazygit。
+		-- git管理下か判定。アクション内のexecはサーバーPATH(/usr/bin等)で動き、gitはそこで解決される
 		-- 非リポジトリでもrは返る(exit 128・stdout空)ので、rの有無で判定不能と非リポジトリを区別する
-		local r = rex.exec({ "git", "-C", cwd, "rev-parse", "--is-inside-work-tree" }, exec_env)
+		local r = rex.exec({ "git", "-C", cwd, "rev-parse", "--is-inside-work-tree" })
 		local in_home = cwd == home or cwd:sub(1, #home + 1) == home .. "/"
 		local command = { "lazygit" }
 		if r and in_home and not r.stdout:find("true") then

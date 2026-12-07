@@ -1,14 +1,16 @@
 -- gwq: ワークスペース(セッション)を開く
 ---@diagnostic disable: undefined-global
 
-local exec_env = require("actions.env")
+-- アクション内のrex.execはサーバープロセス環境(PATH=/usr/bin:/bin等)で動くため、
+-- loginシェルのPATHは届かない。mise管理のツールはshimsの絶対パスで呼ぶ
+local gwq = (os.getenv("HOME") or "") .. "/.local/share/mise/shims/gwq"
 
 rex.action({
 	name = "gwq_open",
 	title = "gwq: ワークスペースを開く",
 	category = "Workspaces",
 	run = function(ctx)
-		local r, werr = rex.exec({ "gwq", "list", "-g", "--json" }, exec_env)
+		local r, werr = rex.exec({ gwq, "list", "-g", "--json" })
 		if not (r and r.ok) then
 			error("gwq listを実行できませんでした: " .. tostring(werr or (r and r.stderr)), 0)
 		end
