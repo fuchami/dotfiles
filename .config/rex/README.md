@@ -8,7 +8,7 @@ document: https://www.superlogical.com/rex/docs/customize/config
 | ファイル | 役割 |
 | --- | --- |
 | `init.lua` | 入口。require一式とrex-navigator.nvim（Neovim⇔Rexペイン移動連動）の組み込みのみ |
-| `actions/env.lua` | アクション共通の`rex.exec`用環境（clear_env+mise shimsのPATH） |
+| `actions/env.lua` | アクション共通の`rex.exec`用環境（clear_env+mise shimsのPATH。loginシェルのPATHはアクション内のexecに届かないため必要） |
 | `actions/gwq.lua` | `gwq_open`アクション（ワークスペース一覧からセッションを開く） |
 | `actions/lazygit.lua` | `lazygit_popup`アクション（フローティングペインでlazygitを開く） |
 | `actions/quick_select/` | `quick_select`（画面テキストを選んでコピー）/ `quick_select_open`（URLを開く）アクション。WezTerm相当のQuick Select。`init.lua`=アクション登録、`extract.lua`=抽出ロジック（rex非依存） |

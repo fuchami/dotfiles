@@ -33,9 +33,7 @@ rex.action({
 			layout = rex.layout.block({
 				flavor = "com.superlogical.terminal.shell",
 				options = {
-					-- interactive: loginシェルが.zshrcを読まずlazygitがPATHに載らないため必須
 					command = command,
-					interactive = true,
 					cwd = cwd,
 				},
 			}),
