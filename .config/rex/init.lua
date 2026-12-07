@@ -3,6 +3,7 @@
 require("keys")
 require("actions.gwq")
 require("actions.lazygit")
+require("actions.quick_select")
 
 -- rex-navigator.nvim
 local data = os.getenv("XDG_DATA_HOME") or ((os.getenv("HOME") or "") .. "/.local/share")
@@ -12,4 +13,13 @@ local ok, err = pcall(function()
 end)
 if not ok then
 	rex.log("warn", "rex-navigator not loaded: " .. tostring(err))
+end
+
+-- reviewr.nvim
+local reviewr_plugin = data .. "/nvim/lazy/reviewr.nvim"
+local reviewr_ok, reviewr_err = pcall(function()
+	dofile(reviewr_plugin .. "/rex/reviewr/init.lua").setup()
+end)
+if not reviewr_ok then
+	rex.log("warn", "reviewr not loaded: " .. tostring(reviewr_err))
 end
