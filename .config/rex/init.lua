@@ -3,6 +3,7 @@
 require("keys")
 require("actions.gwq")
 require("actions.lazygit")
+require("actions.quick_select")
 
 -- rex-navigator.nvim
 local data = os.getenv("XDG_DATA_HOME") or ((os.getenv("HOME") or "") .. "/.local/share")

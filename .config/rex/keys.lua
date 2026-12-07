@@ -16,19 +16,24 @@ rex.bind("ctrl+q>-", "pane.split", { direction = "down" })
 rex.bind("ctrl+q>shift+\\", "pane.split", { direction = "right" })
 rex.bind("ctrl+q>\\", "pane.split", { direction = "right" })
 rex.bind("ctrl+q>[", "pane.copy_mode.enter")
-rex.bind("ctrl+q>g", "pane.go_to")
 
--- focus panes (herdrのprefix+hjklの名残)
+-- focus panes
 rex.bind("ctrl+q>h", "pane.focus.left")
 rex.bind("ctrl+q>j", "pane.focus.down")
 rex.bind("ctrl+q>k", "pane.focus.up")
 rex.bind("ctrl+q>l", "pane.focus.right")
 
+-- move panes (prefix+shift+hjkl)
+rex.bind("ctrl+q>shift+h", "pane.move.left")
+rex.bind("ctrl+q>shift+j", "pane.move.down")
+rex.bind("ctrl+q>shift+k", "pane.move.up")
+rex.bind("ctrl+q>shift+l", "pane.move.right")
+
 -- rename
-rex.bind("ctrl+q>shift+t", "client.tab.rename")
-rex.bind("ctrl+q>shift+p", "pane.rename")
-rex.bind("ctrl+q>shift+w", "session.rename")
+rex.bind("ctrl+q>s", "session.rename")
 
 -- custom actions
-rex.bind("ctrl+q>shift+o", "gwq_open")
+rex.bind("ctrl+q>o", "gwq_open")
+rex.bind("ctrl+q>space", "quick_select")
+rex.bind("ctrl+q>u", "quick_select_open")
 rex.bind("cmd+g", "lazygit_popup")

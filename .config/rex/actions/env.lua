@@ -1,7 +1,7 @@
 ---@diagnostic disable: undefined-global
 
 -- サーバープロセス用のexec環境。アクション共通
--- アクションはサーバープロセスの環境で動くので.zshrc由来のPATH等が無い。
+-- アクション内のrex.execはloginシェルを通らない(.zprofileのmise shimsも届かない)ので、
 -- clear_envで素の環境を作り、必要最小限のenvを渡してmiseのshims経由で呼ぶ。
 -- miseの置き場所を変えたらここも変える
 local home = os.getenv("HOME") or ""
