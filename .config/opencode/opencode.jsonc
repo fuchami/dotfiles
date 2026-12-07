@@ -37,7 +37,8 @@
   "default_agent": "plan",
   "plugins": [
     "opencode-subagent-statusline",
-    "@dietrichgebert/ponytail"
+    "@dietrichgebert/ponytail",
+    "github:oriori1703/opencode-osc7577"
   ],
   "experimental": {
     "todo": true,
