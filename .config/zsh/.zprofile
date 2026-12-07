@@ -30,3 +30,6 @@ fi
 
 # uv
 [[ -f "$HOME/.local/bin/env" ]] && source "$HOME/.local/bin/env"
+
+# mise (login shells): non-interactive shims PATH
+command -v mise >/dev/null 2>&1 && eval "$(mise activate zsh --shims)"
