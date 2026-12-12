@@ -50,5 +50,5 @@
 "brew-cask:karabiner-elements" = { version = "latest", adopt = true }
 
 # --- macOS: other apps ---
-"brew-cask:raycast" = { version = "latest", adopt = true }
+"brew-cask:tinycast" = { version = "latest", adopt = true }
 "brew-cask:slack" = { version = "latest", adopt = true }
