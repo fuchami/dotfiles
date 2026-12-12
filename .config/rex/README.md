@@ -10,7 +10,7 @@ document: https://www.superlogical.com/rex/docs/customize/config
 | `init.lua`              | 入口。require一式とrex-navigator.nvim（Neovim⇔Rexペイン移動連動）の組み込みのみ                                       |
 | `actions/gwq.lua`       | `gwq_open`アクション（ワークスペース一覧からセッションを開く）                                                        |
 | `actions/lazygit.lua`   | `lazygit_popup`アクション（フローティングペインでlazygitを開く）                                                      |
-| `actions/quick_select/` | `quick_select`（画面テキストを選んでコピー）/ `quick_select_open`（URLを開く）アクション。WezTerm相当のQuick Select。 |
+| (ghq) `rex-quickselect` | `quick_select` / `quick_select_open`アクション。WezTerm相当のQuick Select。`/Volumes/NVME_SSD_2TB/ghq/github.com/fuchami/rex-quickselect`をinit.luaからdofile |
 | `keys.lua`              | 全`rex.bind`（ctrl+qプレフィックスほか）                                                                              |
 
 設定を変えたら反映・確認は:

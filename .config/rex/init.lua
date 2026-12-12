@@ -3,7 +3,8 @@
 require("keys")
 require("actions.gwq")
 require("actions.lazygit")
-require("actions.quick_select")
+-- rex-quickselect (ghq/github.com/fuchami/rex-quickselect)
+dofile("/Volumes/NVME_SSD_2TB/ghq/github.com/fuchami/rex-quickselect/init.lua")
 
 -- nvim-osc7577
 -- Program Resume (OSC 7577): trust nvim-osc7577's resume command, `nvim -S <session file>`.

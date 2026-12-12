@@ -34,6 +34,4 @@ rex.bind("ctrl+q>s", "session.rename")
 
 -- custom actions
 rex.bind("ctrl+q>o", "gwq_open")
-rex.bind("ctrl+q>space", "quick_select")
-rex.bind("ctrl+q>u", "quick_select_open")
 rex.bind("cmd+g", "lazygit_popup")
