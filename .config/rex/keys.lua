@@ -18,15 +18,10 @@ rex.bind("ctrl+q>\\", "pane.split", { direction = "right" })
 rex.bind("ctrl+q>[", "pane.copy_mode.enter")
 
 -- focus panes through Neovim and Rex (smart-splits-backend-rex)
-for key, dir in pairs({ h = "left", j = "down", k = "up", l = "right" }) do
-	rex.bind("ctrl+" .. key, "smart_splits_focus", { direction = dir, key = "ctrl+" .. key })
+for key, direction in pairs({ h = "left", j = "down", k = "up", l = "right" }) do
+	rex.bind("ctrl+" .. key, "smart_splits_focus", { direction = direction, key = "ctrl+" .. key })
+	rex.bind("ctrl+alt+" .. key, "smart_splits_resize", { direction = direction, key = "ctrl+alt+" .. key })
 end
-
--- focus panes
-rex.bind("ctrl+q>h", "pane.focus.left")
-rex.bind("ctrl+q>j", "pane.focus.down")
-rex.bind("ctrl+q>k", "pane.focus.up")
-rex.bind("ctrl+q>l", "pane.focus.right")
 
 -- move panes (prefix+shift+hjkl)
 rex.bind("ctrl+q>shift+h", "pane.move.left")
