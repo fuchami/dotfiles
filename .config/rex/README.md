@@ -7,10 +7,10 @@ document: https://www.superlogical.com/rex/docs/customize/config
 
 | ファイル                | 役割                                                                                                                  |
 |-------------------------|-----------------------------------------------------------------------------------------------------------------------|
-| `init.lua`              | 入口。require一式とrex-navigator.nvim（Neovim⇔Rexペイン移動連動）の組み込みのみ                                       |
+| `init.lua`              | 入口。require一式とsmart-splits-backend-rex（Neovim⇔Rexペイン移動・リサイズ連動）の組み込みのみ                      |
 | `actions/gwq.lua`       | `gwq_open`アクション（ワークスペース一覧からセッションを開く）                                                        |
 | `actions/lazygit.lua`   | `lazygit_popup`アクション（フローティングペインでlazygitを開く）                                                      |
-| (ghq) `rex-quickselect` | `quick_select` / `quick_select_open`アクション。WezTerm相当のQuick Select。`/Volumes/NVME_SSD_2TB/ghq/github.com/fuchami/rex-quickselect`をinit.luaからdofile |
+| (ghq) `rex-quickselect` | `quick_select` / `quick_select_open`アクション。WezTerm相当のQuick Select。`~/ghq/github.com/fuchami/rex-quickselect`をinit.luaからdofile |
 | `keys.lua`              | 全`rex.bind`（ctrl+qプレフィックスほか）                                                                              |
 
 設定を変えたら反映・確認は:
@@ -63,7 +63,8 @@ rex keymap         # 読み込み済みバインド一覧
 | キー        | 動作                                                                                                               |
 |-------------|--------------------------------------------------------------------------------------------------------------------|
 | `cmd+g`     | **lazygit**: フローティングペインで開く。cwdがgitリポジトリ外の`$HOME`配下なら`yadm enter lazygit`でdotfilesを開く |
-| `ctrl+hjkl` | ペイン移動。Neovimがフォーカス中ならNeovimウィンドウへフォワード（rex-navigator.nvim連携）                         |
+| `ctrl+hjkl` | ペイン移動。Neovimがフォーカス中ならNeovimウィンドウへフォワード（smart-splits-backend-rex連携）                   |
+| `ctrl+alt+hjkl` | ペインのリサイズ。Neovim内で端に達するとRexペインをリサイズ（Rex側のbindは不要。`ctrl+q r`のリサイズモードは任意のペイン用） |
 
 ---
 

@@ -4,7 +4,7 @@ require("keys")
 require("actions.gwq")
 require("actions.lazygit")
 -- rex-quickselect (ghq/github.com/fuchami/rex-quickselect)
-dofile("/Volumes/NVME_SSD_2TB/ghq/github.com/fuchami/rex-quickselect/init.lua")
+dofile((os.getenv("HOME") or "") .. "/ghq/github.com/fuchami/rex-quickselect/init.lua")
 
 -- nvim-osc7577
 -- Program Resume (OSC 7577): trust nvim-osc7577's resume command, `nvim -S <session file>`.
@@ -16,14 +16,14 @@ rex.set("resume.trust", {
 	},
 })
 
--- rex-navigator.nvim
+-- smart-splits-backend-rex
 local data = os.getenv("XDG_DATA_HOME") or ((os.getenv("HOME") or "") .. "/.local/share")
-local plugin = data .. "/nvim/lazy/rex-navigator.nvim"
-local ok, err = pcall(function()
-	dofile(plugin .. "/rex/navigator.lua").setup()
+local smart_splits = data .. "/nvim/lazy/smart-splits-backend-rex"
+local ss_ok, ss_err = pcall(function()
+	dofile(smart_splits .. "/rex/lua/smart-splits-rex/init.lua").setup({})
 end)
-if not ok then
-	rex.log("warn", "rex-navigator not loaded: " .. tostring(err))
+if not ss_ok then
+	rex.log("warn", "smart-splits-backend-rex not loaded: " .. tostring(ss_err))
 end
 
 -- reviewr.nvim
