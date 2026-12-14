@@ -23,6 +23,12 @@ for key, direction in pairs({ h = "left", j = "down", k = "up", l = "right" }) d
 	rex.bind("ctrl+alt+" .. key, "smart_splits_resize", { direction = direction, key = "ctrl+alt+" .. key })
 end
 
+-- focus panes
+rex.bind("ctrl+q>h", "pane.focus.left")
+rex.bind("ctrl+q>j", "pane.focus.down")
+rex.bind("ctrl+q>k", "pane.focus.up")
+rex.bind("ctrl+q>l", "pane.focus.right")
+
 -- move panes (prefix+shift+hjkl)
 rex.bind("ctrl+q>shift+h", "pane.move.left")
 rex.bind("ctrl+q>shift+j", "pane.move.down")
