@@ -1,5 +1,5 @@
 -- lazygit: フローティングペインで開く
----@diagnostic disable: undefined-global
+---@diagnostic disable: undefined-field
 
 ---@type RexAction[]
 local actions = {
@@ -25,7 +25,7 @@ local actions = {
 				command = { "yadm", "enter", "lazygit" }
 			end
 
-			rex.session.new_layer({
+			return rex.session.new_layer({
 				session_id = ctx.session_id,
 				bounds = { x = 0.05, y = 0.05, w = 0.9, h = 0.9 },
 				focus = true,
@@ -37,7 +37,6 @@ local actions = {
 					},
 				}),
 			})
-			return true
 		end,
 	},
 }
