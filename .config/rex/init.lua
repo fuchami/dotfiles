@@ -1,9 +1,7 @@
 ---@diagnostic disable: undefined-global
 
 require("keys")
-require("actions.gwq")
-require("actions.lazygit")
--- rex-quickselect (ghq/github.com/fuchami/rex-quickselect)
+-- rex-quickselect (ghq/github.com/fuchami/rex-quickselect): Amber 未対応のため手動ロード
 dofile((os.getenv("HOME") or "") .. "/ghq/github.com/fuchami/rex-quickselect/init.lua")
 
 -- nvim-osc7577
@@ -18,15 +16,7 @@ rex.set("resume.trust", {
 
 -- Amber (Rex plugin manager)
 local amber_lua = (os.getenv("HOME") or "") .. "/.local/share/rex/amber/amber.lua"
-local amber_fh = io.open(amber_lua, "r")
-if amber_fh then
-	amber_fh:close()
-	dofile(amber_lua).setup({
-		plugins = {
-			{ "rawnly/smart-splits-backend-rex", main = "smart-splits-rex" },
-		},
-	})
-end
-
--- rex-quickselect: Amber のモジュール解決に合わないため手動ロード
--- （リポジトリに rex/ エントリができたら移行）
+dofile(amber_lua).setup({
+	plugins = { { import = "plugins" } },
+	actions = { { import = "actions" } },
+})
