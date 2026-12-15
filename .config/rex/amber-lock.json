@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "plugins": {
+    "babarot/rex-workspaces": {
+      "built": "613ab25830b1a92b7b7d3d139a8c3edd7ec03984",
+      "commit": "613ab25830b1a92b7b7d3d139a8c3edd7ec03984"
+    },
+    "daehyeok/rex-fzf-links": {
+      "commit": "b34a038aefa2afaa3c2f255706e45c07198be865"
+    },
+    "rawnly/smart-splits-backend-rex": {
+      "commit": "13950be0566162a54d8e5225dadf6de2399e2ea4"
+    }
+  }
+}

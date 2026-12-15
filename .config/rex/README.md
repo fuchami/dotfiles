@@ -1,17 +1,21 @@
-# Rex設定チートシート
+# Rex cheat sheet
 
 document: https://www.superlogical.com/rex/docs/customize/config
 
-## ファイル構成
+## Plugin Manager
 
+プラグインは [Amber](https://github.com/rawnly/amber) で管理。
 
-| ファイル                | 役割                                                                                                                  |
-|-------------------------|-----------------------------------------------------------------------------------------------------------------------|
-| `init.lua`              | 入口。require一式とsmart-splits-backend-rex（Neovim⇔Rexペイン移動・リサイズ連動）の組み込みのみ                      |
-| `actions/gwq.lua`       | `gwq_open`アクション（ワークスペース一覧からセッションを開く）                                                        |
-| `actions/lazygit.lua`   | `lazygit_popup`アクション（フローティングペインでlazygitを開く）                                                      |
-| (ghq) `rex-quickselect` | `quick_select` / `quick_select_open`アクション。WezTerm相当のQuick Select。`~/ghq/github.com/fuchami/rex-quickselect`をinit.luaからdofile |
-| `keys.lua`              | 全`rex.bind`（ctrl+qプレフィックスほか）                                                                              |
+```sh
+amber           # プラグインウィンドウ（ctrl+q p）
+amber install   # plugins/ に追加したプラグインを取得
+amber update    # 更新
+amber list      # 状態一覧
+amber doctor    # 診断
+```
+
+`rex-fzf-links` はホスト側に fzf（0.46以上）が必要。
+`rex-workspaces` は Amber のビルドで CLI を `~/.local/share/rex/plugins/.amber/bin` に入れる（Go が必要）。
 
 設定を変えたら反映・確認は:
 
@@ -21,11 +25,9 @@ rex config reload  # 読み込み直し
 rex keymap         # 読み込み済みバインド一覧
 ```
 
-優先順位: アプリ内「Change Shortcut…」＞ init.lua ＞ クライアントデフォルト。デフォルトを上書きするには`rex.bind`で同じキーに束ね直す。
-
 ---
 
-## この設定のショートカット
+## Custom Keybinds
 
 ### ctrl+q Prefix
 
@@ -41,9 +43,12 @@ rex keymap         # 読み込み済みバインド一覧
 | `ctrl+q shift+h` `j` `k` `l` | ペインを左 / 下 / 上 / 右へ移動                                                      |
 | `ctrl+q r`                   | リサイズモードに入る（下記）                                                         |
 | `ctrl+q s`                   | セッションをリネーム                                                                 |
-| `ctrl+q space`               | **Quick Select**: 画面のURL・パス・ハッシュなどを選んでコピー(WezTerm相当のパターン) |
-| `ctrl+q u`                   | **Quick Select**: URLを選んでブラウザで開く                                          |
-| `ctrl+q o`                   | **gwq**: ワークスペース一覧から選んで開く                                            |
+| `ctrl+q space`               | **fzf-links**: ペイン内のリンクを fzf で選んで開く（ctrl-y でコピー）                |
+| `ctrl+q u`                   | **fzf-links**: 最新のリンクを開く                                                    |
+| `ctrl+q o`                   | **workspaces**: リポジトリを選び、そのセッション / worktree を開く                  |
+| `ctrl+q w`                   | **workspaces**: フォーカス中のリポジトリに新しい worktree タブを作る                |
+| `ctrl+q shift+w`             | **workspaces**: worktree のタブを閉じ、作業が済んでいれば worktree も削除           |
+| `ctrl+q p`                   | **Amber**: プラグインウィンドウを開く                                                |
 
 
 ### リサイズモード（`ctrl+q r`で開始）
@@ -67,84 +72,4 @@ rex keymap         # 読み込み済みバインド一覧
 | `ctrl+alt+hjkl` | ペインのリサイズ。Neovim内で端に達するとRexペインをリサイズ（Rex側のbindは不要。`ctrl+q r`のリサイズモードは任意のペイン用） |
 
 ---
-
-## Rex for Macのデフォルトショートカット
-
-※Rex 1.0系時点。アプリ側「Change Shortcut…」で変えられる（そちらが最優先）。
-
-### アプリ・ウィンドウ
-
-| キー | 動作 |
-| --- | --- |
-| `shift+cmd+p` | コマンドパレット（全アクションはここから呼べる） |
-| `cmd+w` | Close（フォーカスされたペイン → タブ → ウィンドウの順） |
-| `shift+cmd+n` / `shift+cmd+w` | 新規ウィンドウ / ウィンドウを閉じる |
-| `ctrl+cmd+f` | フルスクリーン切替 |
-| `cmd+,` / `shift+cmd+,` | 設定 / 診断 |
-| `shift+cmd+.` | 通知を閉じる |
-
-### セッション
-
-| キー | 動作 |
-| --- | --- |
-| `cmd+n` / `alt+cmd+n` | 新規セッション / ホスト上に新規セッション |
-| `cmd+k` | セッション切替（ピッカー） |
-| `shift+cmd+t` | Undo Close（直近に閉じたペインを復活。連打で遡る） |
-| `cmd+r` | セッション一覧の更新（reviewr.nvim連携でレビュー表示のトグルに上書き済み） |
-
-### タブ
-
-| キー | 動作 |
-| --- | --- |
-| `cmd+t` / `alt+cmd+w` | 新規タブ / タブを閉じる |
-| `ctrl+tab`（`shift+cmd+]`）/ `ctrl+shift+tab`（`shift+cmd+[`） | 次 / 前のタブ |
-| `cmd+1`〜`cmd+9` | タブNへ直接移動 |
-| `ctrl+shift+↑/↓` | タブの並べ替え |
-| `alt+cmd+u` | 未読マーク |
-
-### ペイン
-
-| キー | 動作 |
-| --- | --- |
-| `cmd+d` / `shift+cmd+d` | 右 / 下に分割 |
-| `shift+cmd+←↑→↓` | 左 / 上 / 右 / 下に分割 |
-| `cmd+enter` | 自動で最適な方向に分割 |
-| `alt+cmd+←↑→↓` | フォーカス移動 |
-| `cmd+]` / `cmd+[` | 次 / 前のペイン |
-| `alt+shift+cmd+←↑→↓` | ペインの入れ替え |
-| `shift+cmd+enter` | ズーム（最大化 / 復元） |
-| `alt+cmd+enter` / `alt+cmd+m` | フローティング化 / フロート最小化 |
-| `cmd+p` | Go To Anything（`pane.go_to`。現stable版では未対応） |
-| `shift+cmd+g` | ディレクトリを指定して新規タブ |
-| `ctrl+cmd+i` | カーソル位置にパスを挿入 |
-| `cmd+y` | Quick Look（ホバー中のリンク・ファイルをプレビュー） |
-
-### コピーモード（`shift+cmd+c`で開始 / `esc`で退出。vi風）
-
-| キー | 動作 |
-| --- | --- |
-| `h` / 数字 | 移動 / カウント |
-| `v` | 選択開始（ビジュアル） |
-| `o` | 選択端の入れ替え |
-| `y` | ヤンク（コピー） |
-| `shift+d` | 行末までヤンク |
-| `/` / `n` | 検索 / 次の一致 |
-| `f` / `;` | 文字検索 / 繰り返し |
-
-### スクロール・検索・フォント
-
-| キー | 動作 |
-| --- | --- |
-| `cmd+↑/↓` | プロンプト間ジャンプ |
-| `cmd+pageup/pagedown` / `cmd+home/end` | ページ / 先頭・末尾 |
-| `cmd+f` / `cmd+g` / `shift+cmd+g` | 検索 / 次 / 前 |
-| `shift+cmd+=` / `cmd+-` / `cmd+0` | フォント拡大 / 縮小 / リセット |
-
-### 見た目
-
-| キー | 動作 |
-| --- | --- |
-| `cmd+/` / `cmd+.` | サイドバー / アクティビティ表示切替 |
-| `shift+cmd+s` / `alt+cmd+t` | タブスタイル切替 / ツールバー一時表示 |
-| `alt+cmd+f` | サイドバーのフィルタにフォーカス |
 

@@ -39,3 +39,9 @@ elif [ "$system_type" = "Linux" ]; then
   mise install
 
 fi
+
+# Amber (Rex plugin manager); install.sh refuses an existing directory
+if [ ! -e "$HOME/.local/share/rex/amber" ]; then
+  echo "Installing Amber"
+  curl -fsSL https://raw.githubusercontent.com/rawnly/amber/main/install.sh | sh
+fi
