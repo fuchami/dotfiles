@@ -2,7 +2,6 @@
 
 require("keys")
 
--- nvim-osc7577
 -- Program Resume (OSC 7577): trust nvim-osc7577's resume command, `nvim -S <session file>`.
 local state = os.getenv("XDG_STATE_HOME") or (os.getenv("HOME") .. "/.local/state")
 rex.set("resume.trust", {
