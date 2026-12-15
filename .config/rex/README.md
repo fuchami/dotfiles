@@ -15,6 +15,7 @@ amber doctor    # 診断
 ```
 
 `rex-fzf-links` はホスト側に fzf（0.46以上）が必要。
+`rex-workspaces` は Amber のビルドで CLI を `~/.local/share/rex/plugins/.amber/bin` に入れる（Go が必要）。
 
 設定を変えたら反映・確認は:
 
@@ -44,7 +45,9 @@ rex keymap         # 読み込み済みバインド一覧
 | `ctrl+q s`                   | セッションをリネーム                                                                 |
 | `ctrl+q space`               | **fzf-links**: ペイン内のリンクを fzf で選んで開く（ctrl-y でコピー）                |
 | `ctrl+q u`                   | **fzf-links**: 最新のリンクを開く                                                    |
-| `ctrl+q o`                   | **gwq**: ワークスペース一覧から選んで開く                                            |
+| `ctrl+q o`                   | **workspaces**: リポジトリを選び、そのセッション / worktree を開く                  |
+| `ctrl+q w`                   | **workspaces**: フォーカス中のリポジトリに新しい worktree タブを作る                |
+| `ctrl+q shift+w`             | **workspaces**: worktree のタブを閉じ、作業が済んでいれば worktree も削除           |
 | `ctrl+q p`                   | **Amber**: プラグインウィンドウを開く                                                |
 
 
