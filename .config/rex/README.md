@@ -44,6 +44,7 @@ rex keymap         # 読み込み済みバインド一覧
 | `ctrl+q space`               | **Quick Select**: 画面のURL・パス・ハッシュなどを選んでコピー(WezTerm相当のパターン) |
 | `ctrl+q u`                   | **Quick Select**: URLを選んでブラウザで開く                                          |
 | `ctrl+q o`                   | **gwq**: ワークスペース一覧から選んで開く                                            |
+| `ctrl+q p`                   | **Amber**: プラグインウィンドウを開く                                                |
 
 
 ### リサイズモード（`ctrl+q r`で開始）
