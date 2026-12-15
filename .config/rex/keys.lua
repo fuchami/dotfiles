@@ -43,6 +43,7 @@ rex.bind(prefix .. ">s", "session.rename")
 -- custom actions
 rex.bind(prefix .. ">p", "amber")
 rex.bind("cmd+g", "lazygit_popup")
+rex.bind("cmd+e", "nvim_sidebar")
 
 -- rex-workspaces
 rex.bind(prefix .. ">o", "workspaces_open_repo")
