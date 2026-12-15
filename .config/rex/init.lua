@@ -15,8 +15,9 @@ rex.set("resume.trust", {
 })
 
 -- Amber (Rex plugin manager)
-local amber_lua = (os.getenv("HOME") or "") .. "/.local/share/rex/amber/amber.lua"
-dofile(amber_lua).setup({
+---@type AmberModule
+local amber = dofile(os.getenv("HOME") .. "/.local/share/rex/amber/amber.lua")
+amber.setup({
 	plugins = { { import = "plugins" } },
 	actions = { { import = "actions" } },
 })
