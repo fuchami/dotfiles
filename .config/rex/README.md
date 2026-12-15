@@ -14,6 +14,8 @@ amber list      # 状態一覧
 amber doctor    # 診断
 ```
 
+`rex-fzf-links` はホスト側に fzf（0.46以上）が必要。
+
 設定を変えたら反映・確認は:
 
 ```sh
@@ -40,8 +42,8 @@ rex keymap         # 読み込み済みバインド一覧
 | `ctrl+q shift+h` `j` `k` `l` | ペインを左 / 下 / 上 / 右へ移動                                                      |
 | `ctrl+q r`                   | リサイズモードに入る（下記）                                                         |
 | `ctrl+q s`                   | セッションをリネーム                                                                 |
-| `ctrl+q space`               | **Quick Select**: 画面のURL・パス・ハッシュなどを選んでコピー(WezTerm相当のパターン) |
-| `ctrl+q u`                   | **Quick Select**: URLを選んでブラウザで開く                                          |
+| `ctrl+q space`               | **fzf-links**: ペイン内のリンクを fzf で選んで開く（ctrl-y でコピー）                |
+| `ctrl+q u`                   | **fzf-links**: 最新のリンクを開く                                                    |
 | `ctrl+q o`                   | **gwq**: ワークスペース一覧から選んで開く                                            |
 | `ctrl+q p`                   | **Amber**: プラグインウィンドウを開く                                                |
 
