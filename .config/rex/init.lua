@@ -1,8 +1,6 @@
 ---@diagnostic disable: undefined-global
 
 require("keys")
--- rex-quickselect (ghq/github.com/fuchami/rex-quickselect): Amber 未対応のため手動ロード
-dofile((os.getenv("HOME") or "") .. "/ghq/github.com/fuchami/rex-quickselect/init.lua")
 
 -- nvim-osc7577
 -- Program Resume (OSC 7577): trust nvim-osc7577's resume command, `nvim -S <session file>`.

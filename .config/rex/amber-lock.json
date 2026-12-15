@@ -1,6 +1,9 @@
 {
   "format": 1,
   "plugins": {
+    "fuchami/rex-quickselect": {
+      "commit": "34f357792dea4e8b26583cba0fa186f1feef3d3f"
+    },
     "rawnly/smart-splits-backend-rex": {
       "commit": "13950be0566162a54d8e5225dadf6de2399e2ea4"
     }
