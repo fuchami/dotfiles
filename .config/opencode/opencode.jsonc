@@ -1,6 +1,6 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "opencode-go/glm-5.3-flash",
+  // "model": "opencode-go/glm-5.3-flash",
   "providers": {
     "lmstudio": {
       "name": "LM Studio (local)",
@@ -36,13 +36,11 @@
   "share": "disabled",
   "default_agent": "plan",
   "plugins": [
-    "opencode-subagent-statusline",
     "@dietrichgebert/ponytail",
     "github:oriori1703/opencode-osc7577"
   ],
   "experimental": {
-    "todo": true,
-    "mcp_skills": true
+    "todo": true
   },
   "mcp": {
     "servers": {
@@ -56,7 +54,11 @@
       // }
     }
   },
-  "disabled_providers": [
-    "opencode"
+  "policies": [
+    {
+      "action": "provider.use",
+      "resource": "opencode",
+      "effect": "deny"
+    }
   ]
 }

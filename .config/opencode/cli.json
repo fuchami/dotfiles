@@ -22,8 +22,14 @@
   },
   "animations": true,
   "plugins": [
+    "-opencode.sidebar.context",
     "./herdr-opencode",
-    "@rashidrazak/opencode-status-line"
+    "@davidaayers/opencode-go-usage-plugin@^1.0.0",
+    "@streetturtle/opencode-context-progress",
+    "@streetturtle/opencode-session-tokens",
+    "@streetturtle/opencode-current-model",
+    "opencode-subagent-statusline",
+    "@streetturtle/opencode-recap"
   ],
   "tabs": {
     "enabled": false,
