@@ -37,7 +37,8 @@
   "default_agent": "plan",
   "plugins": [
     "@dietrichgebert/ponytail",
-    "github:oriori1703/opencode-osc7577"
+    "github:oriori1703/opencode-osc7577",
+    "/home/fuchami/.config/openchamber/plugins/openchamber"
   ],
   "experimental": {
     "todo": true
