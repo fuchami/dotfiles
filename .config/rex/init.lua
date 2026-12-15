@@ -16,17 +16,21 @@ rex.set("resume.trust", {
 	},
 })
 
--- smart-splits-backend-rex
-local data = os.getenv("XDG_DATA_HOME") or ((os.getenv("HOME") or "") .. "/.local/share")
-local smart_splits = data .. "/nvim/lazy/smart-splits-backend-rex"
-local ss_ok, ss_err = pcall(function()
-	dofile(smart_splits .. "/rex/lua/smart-splits-rex/init.lua").setup({})
-end)
-if not ss_ok then
-	rex.log("warn", "smart-splits-backend-rex not loaded: " .. tostring(ss_err))
+-- Amber (Rex plugin manager)
+local amber_lua = (os.getenv("HOME") or "") .. "/.local/share/rex/amber/amber.lua"
+local amber_fh = io.open(amber_lua, "r")
+if amber_fh then
+	amber_fh:close()
+	dofile(amber_lua).setup({
+		plugins = {
+			{ "rawnly/smart-splits-backend-rex", main = "smart-splits-rex" },
+		},
+	})
 end
 
--- reviewr.nvim
+-- rex-quickselect / reviewr: Amber のモジュール解決に合わないため手動ロード
+-- （quickselect は rex/ エントリ追加後、reviewr は上流の rex/lua/ 移動後に移行）
+local data = os.getenv("XDG_DATA_HOME") or ((os.getenv("HOME") or "") .. "/.local/share")
 local reviewr_plugin = data .. "/nvim/lazy/reviewr.nvim"
 local reviewr_ok, reviewr_err = pcall(function()
 	dofile(reviewr_plugin .. "/rex/reviewr/init.lua").setup()

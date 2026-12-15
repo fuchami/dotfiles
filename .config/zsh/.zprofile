@@ -33,3 +33,6 @@ fi
 
 # mise (login shells): non-interactive shims PATH
 command -v mise >/dev/null 2>&1 && eval "$(mise activate zsh --shims)"
+
+# Amber (Rex plugin manager)
+export PATH="$HOME/.local/share/rex/amber/bin:$PATH"
