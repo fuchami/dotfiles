@@ -41,11 +41,13 @@ rex.bind("resize/enter", "client.mode.exit")
 rex.bind(prefix .. ">s", "session.rename")
 
 -- custom actions
+rex.bind(prefix .. ">p", "amber")
+rex.bind("cmd+g", "lazygit_popup")
+
+-- rex-workspaces
 rex.bind(prefix .. ">o", "workspaces_open_repo")
 rex.bind(prefix .. ">w", "workspaces_open")
 rex.bind(prefix .. ">shift+w", "workspaces_finish")
-rex.bind(prefix .. ">p", "amber")
-rex.bind("cmd+g", "lazygit_popup")
 
 -- rex-fzf-links
 rex.bind(prefix .. ">space", "pick_link")

@@ -27,7 +27,7 @@ rex keymap         # 読み込み済みバインド一覧
 
 ---
 
-## Custom Shortcuts
+## Custom Keybinds
 
 ### ctrl+q Prefix
 
