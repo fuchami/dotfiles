@@ -7,11 +7,30 @@ document: https://www.superlogical.com/rex/docs/customize/config
 
 | ファイル                | 役割                                                                                                                  |
 |-------------------------|-----------------------------------------------------------------------------------------------------------------------|
-| `init.lua`              | 入口。require一式とsmart-splits-backend-rex（Neovim⇔Rexペイン移動・リサイズ連動）の組み込みのみ                      |
+| `init.lua`              | 入口。`keys`を読み込み、Amberをセットアップ（`plugins/`・`actions/`をimport）                                          |
+| `keys.lua`              | 全`rex.bind`（ctrl+qプレフィックスほか）                                                                              |
+| `plugins/*.lua`         | Amberで管理するプラグイン定義（smart-splits-backend-rex、rex-quickselect）                                            |
+| `actions/*.lua`         | Amberが読み込むRexアクション（下記のgwq・lazygit）                                                                    |
 | `actions/gwq.lua`       | `gwq_open`アクション（ワークスペース一覧からセッションを開く）                                                        |
 | `actions/lazygit.lua`   | `lazygit_popup`アクション（フローティングペインでlazygitを開く）                                                      |
-| (ghq) `rex-quickselect` | `quick_select` / `quick_select_open`アクション。WezTerm相当のQuick Select。`~/ghq/github.com/fuchami/rex-quickselect`をinit.luaからdofile |
-| `keys.lua`              | 全`rex.bind`（ctrl+qプレフィックスほか）                                                                              |
+| `amber-lock.json`       | Amberのロックファイル。プラグインのcommitを固定（yadmでコミットする）                                                  |
+| `.luarc.json`           | LuaLS用設定（Amberの型を参照）                                                                                        |
+
+## プラグイン管理（Amber）
+
+プラグインは [Amber](https://github.com/rawnly/amber)（Rexのプラグインマネージャー）で管理している。
+
+- 本体は `~/.local/share/rex/amber`（`install.sh`で導入。新規マシンでは`yadm/bootstrap`が実行する）
+- `plugins/*.lua` にプラグイン定義、`actions/*.lua` にアクション定義を置き、`init.lua` の `amber.setup` が読み込む
+- `amber-lock.json` でcommitを固定する。`amber update`の後は忘れずにコミットする
+
+```sh
+amber           # プラグインウィンドウ（ctrl+q p）
+amber install   # plugins/ に追加したプラグインを取得
+amber update    # 更新
+amber list      # 状態一覧
+amber doctor    # 診断
+```
 
 設定を変えたら反映・確認は:
 
