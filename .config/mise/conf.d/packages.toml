@@ -14,7 +14,6 @@
 "brew:tree" = "latest"
 "brew:wget" = "latest"
 "brew:yadm" = "latest"
-"brew:xdg-ninja" = "latest"
 
 # --- shell (zsh) ---
 "brew:hyfetch" = "latest"
@@ -33,7 +32,6 @@
 # --- image / document / network ---
 "brew:imagemagick" = "latest"
 "brew:poppler" = "latest"
-"brew:mosh" = "latest"
 
 # --- macOS: window management / look & feel ---
 "brew-cask:nikitabobko/tap/aerospace" = "latest"

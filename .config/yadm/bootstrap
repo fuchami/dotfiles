@@ -33,7 +33,7 @@ elif [ "$system_type" = "Linux" ]; then
 
   # apt packages (mise registry にないもの。poppler は Debian 系では poppler-utils)
   sudo apt-get update
-  sudo apt-get install -y git curl tree wget mosh imagemagick poppler-utils zsh
+  sudo apt-get install -y git curl tree wget imagemagick poppler-utils zsh
 
   # [tools] のみ（brew packages / macOS defaults は macOS 専用）
   mise install
