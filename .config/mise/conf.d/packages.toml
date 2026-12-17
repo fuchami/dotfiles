@@ -22,12 +22,12 @@
 # --- dev tools ---
 "brew:luarocks" = "latest"
 "brew:pkgconf" = "latest"
+"brew:openssl@3" = "latest"
 "brew:terminal-notifier" = "latest"
 
 # --- TUI / personal tools ---
 "brew:mactop" = "latest"
 "brew:nb" = "latest"
-"brew:ollama" = "latest"
 "brew:anomalyco/tap/opencode-v2" = "latest"
 
 # --- image / document / network ---
@@ -36,19 +36,17 @@
 "brew:mosh" = "latest"
 
 # --- macOS: window management / look & feel ---
-"brew-cask:nikitabobko/tap/aerospace" = { version = "latest", adopt = true }
+"brew-cask:nikitabobko/tap/aerospace" = "latest"
 "brew:felixkratz/formulae/borders" = "latest"
-"brew-cask:font-hackgen" = { version = "latest", adopt = true }
-"brew-cask:font-hackgen-nerd" = { version = "latest", adopt = true }
+"brew-cask:font-hackgen" = "latest"
+"brew-cask:font-hackgen-nerd" = "latest"
 
 # --- macOS: terminals / dev apps ---
-"brew-cask:ghostty" = { version = "latest", adopt = true }
-"brew-cask:terminal-browser" = { version = "latest", adopt = true }
+"brew-cask:ghostty" = "latest"
 
 # --- macOS: input / keyboard ---
-"brew-cask:google-japanese-ime" = { version = "latest", adopt = true }
-"brew-cask:karabiner-elements" = { version = "latest", adopt = true }
+"brew-cask:karabiner-elements" = "latest"
 
 # --- macOS: other apps ---
-"brew-cask:tinycast" = { version = "latest", adopt = true }
-"brew-cask:slack" = { version = "latest", adopt = true }
+"brew-cask:tinycast" = "latest"
+"brew-cask:slack" = "latest"
