@@ -21,11 +21,12 @@
     "verbosity": "high"
   },
   "animations": true,
+  "experimental": {
+    "terminal-results": true
+  },
   "plugins": [
     "-opencode.sidebar.context",
-    "-opencode.notifications",
     "./herdr-opencode",
-    "./tui-plugins/opencode-rex",
     "@davidaayers/opencode-go-usage-plugin@^1.0.0",
     "@streetturtle/opencode-context-progress",
     "@streetturtle/opencode-session-tokens",
@@ -46,6 +47,6 @@
   },
   "terminal": {
     "copy": "manual",
-    "title": false
+    "title": true
   }
 }
