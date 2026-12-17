@@ -20,9 +20,7 @@
 
 # --- dev tools ---
 "brew:luarocks" = "latest"
-"brew:pkgconf" = "latest"
 "brew:openssl@3" = "latest"
-"brew:terminal-notifier" = "latest"
 
 # --- TUI / personal tools ---
 "brew:mactop" = "latest"
