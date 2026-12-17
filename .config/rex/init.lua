@@ -19,7 +19,7 @@ rex.set("resume.trust", {
 
 -- >>> leaf >>>
 -- Managed by `leaf rex install`; `leaf rex uninstall` removes it.
--- plugin: 8d26e84d39d7848a
+-- plugin: f20f6874e5632524
 dofile("/Users/fuchami/.config/rex/plugins/leaf/init.lua").setup({
 	bin = { "/Users/fuchami/.local/share/mise/installs/github-deepanshu-mishraa-leaf/latest/leaf" },
 })
