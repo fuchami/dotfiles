@@ -26,7 +26,6 @@
   },
   "plugins": [
     "-opencode.sidebar.context",
-    "./herdr-opencode",
     "@davidaayers/opencode-go-usage-plugin@^1.0.0",
     "@streetturtle/opencode-context-progress",
     "@streetturtle/opencode-session-tokens",

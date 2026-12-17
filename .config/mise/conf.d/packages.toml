@@ -14,35 +14,26 @@
 "brew:tree" = "latest"
 "brew:wget" = "latest"
 "brew:yadm" = "latest"
-"brew:xdg-ninja" = "latest"
 
-# --- shell (zsh) ---
-"brew:hyfetch" = "latest"
-
-# --- dev tools ---
+# --- dev tools / libraries ---
 "brew:luarocks" = "latest"
-"brew:pkgconf" = "latest"
 "brew:openssl@3" = "latest"
-"brew:terminal-notifier" = "latest"
 
 # --- TUI / personal tools ---
+"brew:hyfetch" = "latest"
 "brew:mactop" = "latest"
 "brew:nb" = "latest"
 "brew:anomalyco/tap/opencode-v2" = "latest"
 
-# --- image / document / network ---
+# --- image / document ---
 "brew:imagemagick" = "latest"
 "brew:poppler" = "latest"
-"brew:mosh" = "latest"
 
-# --- macOS: window management / look & feel ---
+# --- macOS: window management / fonts ---
 "brew-cask:nikitabobko/tap/aerospace" = "latest"
 "brew:felixkratz/formulae/borders" = "latest"
 "brew-cask:font-hackgen" = "latest"
 "brew-cask:font-hackgen-nerd" = "latest"
-
-# --- macOS: terminals / dev apps ---
-"brew-cask:ghostty" = "latest"
 
 # --- macOS: input / keyboard ---
 "brew-cask:karabiner-elements" = "latest"
