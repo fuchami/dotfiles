@@ -35,5 +35,4 @@ kubens = "latest"
 
 # --- TUI ---
 yazi = "latest"
-herdr = "latest"
 "github:DeepanshuMishraa/leaf" = "latest"

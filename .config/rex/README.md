@@ -39,7 +39,7 @@ rex keymap         # 読み込み済みバインド一覧
 | `ctrl+q -`                   | 下に分割                                                                             |
 | `ctrl+q shift+\`             | 右に分割（`ctrl+q \`でも同じ）                                                       |
 | `ctrl+q [`                   | コピーモードに入る                                                                   |
-| `ctrl+q h` `j` `k` `l`       | ペインのフォーカス移動（herdrのprefix+hjklと同じ）                                   |
+| `ctrl+q h` `j` `k` `l`       | ペインのフォーカス移動                                                               |
 | `ctrl+q shift+h` `j` `k` `l` | ペインを左 / 下 / 上 / 右へ移動                                                      |
 | `ctrl+q r`                   | リサイズモードに入る（下記）                                                         |
 | `ctrl+q s`                   | セッションをリネーム                                                                 |

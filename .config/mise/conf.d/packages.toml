@@ -41,9 +41,6 @@
 "brew-cask:font-hackgen" = "latest"
 "brew-cask:font-hackgen-nerd" = "latest"
 
-# --- macOS: terminals / dev apps ---
-"brew-cask:ghostty" = "latest"
-
 # --- macOS: input / keyboard ---
 "brew-cask:karabiner-elements" = "latest"
 
