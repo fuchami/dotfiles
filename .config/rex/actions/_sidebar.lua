@@ -3,7 +3,7 @@
 
 local SIDEBAR_PREFIX = "rex-sidebar:"
 local M = {
-	RATIO = 0.7, -- 左（今のペイン）が70%、サイドバーは30%
+	RATIO = 0.7, -- 左(今のペイン)が70%、サイドバーは30%
 	LEAF_LABEL_PREFIX = SIDEBAR_PREFIX .. "leaf-",
 }
 
@@ -59,7 +59,7 @@ function M.find(session_id, label)
 	end
 end
 
--- フォーカス中ペインの実行中プログラムのcwd（取れなければHOME）
+-- フォーカス中ペインの実行中プログラムのcwd(取れなければHOME)
 function M.cwd(ctx)
 	local cwd = os.getenv("HOME") or ""
 	local p = ctx.block_id and rex.block.call("com.superlogical.terminal", "process", { block_id = ctx.block_id })
@@ -89,10 +89,10 @@ function M.toggle(ctx, opts)
 	local id, focused, detached = M.find(ctx.session_id, opts.label)
 	if id then
 		if focused then
-			-- 表示中でフォーカス中: 非表示にする（プロセスは生き続ける）
+			-- 表示中でフォーカス中: 非表示にする(プロセスは生き続ける)
 			return rex.session.detach_block({ session_id = ctx.session_id, block_id = id })
 		elseif not detached then
-			-- 表示中（別タブまたは非フォーカス）: 移る
+			-- 表示中(別タブまたは非フォーカス): 移る
 			local moved = rex.session.focus_block({ block_id = id })
 			hide_others(ctx, id)
 			return moved
