@@ -2,6 +2,7 @@
 ---@diagnostic disable: undefined-global, undefined-field
 
 local sidebar = require("actions._sidebar")
+local util = require("actions._util")
 
 return {
 	category = "Tools",
@@ -28,7 +29,7 @@ return {
 				return sidebar.toggle(ctx, {
 					label = sidebar.LEAF_LABEL_PREFIX .. subcommand,
 					command = command,
-					cwd = sidebar.cwd(ctx),
+					cwd = util.cwd(ctx),
 				})
 			end,
 		},

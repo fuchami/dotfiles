@@ -1,6 +1,8 @@
 -- 右サイドバーを開く・フォーカス・非表示にする共通処理
 ---@diagnostic disable: undefined-global, undefined-field
 
+local util = require("actions._util")
+
 local SIDEBAR_PREFIX = "rex-sidebar:"
 local M = {
 	RATIO = 0.5, -- 左(今のペイン)が50%、サイドバーは50%
@@ -42,24 +44,10 @@ local function minimize(ctx, block_id, layer_id, layer_kind, state)
 	return minimized
 end
 
--- viewの全ブロックを順に走査し、fnがnil以外を返したらその値を返す
-local function each_block(view, fn)
-	for _, w in ipairs(view.windows or {}) do
-		for _, layer in ipairs(w.layers or {}) do
-			for _, b in ipairs(layer.blocks or {}) do
-				local result = fn(w, layer, b)
-				if result ~= nil then
-					return result
-				end
-			end
-		end
-	end
-end
-
 -- 表示中の他のサイドバーを隠す
 local function hide_others(ctx, keep_id)
 	local view = rex.session.view({ session_id = ctx.session_id }) or {}
-	each_block(view, function(_, layer, b)
+	util.each_block(view, function(_, layer, b)
 		if b.block_id ~= keep_id and is_sidebar(b.label) then
 			minimize(ctx, b.block_id, layer.layer_id, layer.kind, layer.state)
 		end
@@ -70,19 +58,9 @@ end
 -- 見つかればblock_id、フォーカス中か、detachedかを返す。表示中ならlayer_id、layerのkind、stateも返す。
 function M.find(session_id, label)
 	local view = rex.session.view({ session_id = session_id }) or {}
-	local found = each_block(view, function(w, layer, b)
-		if b.label == label then
-			return {
-				block_id = b.block_id,
-				focused = w.window_id == view.active_window_id and w.focused_block_id == b.block_id,
-				layer_id = layer.layer_id,
-				layer_kind = layer.kind,
-				state = layer.state,
-			}
-		end
-	end)
+	local found = util.find_block(view, label)
 	if found then
-		return found.block_id, found.focused, false, found.layer_id, found.layer_kind, found.state
+		return found.block_id, found.focused, false, found.layer_id, found.kind, found.state
 	end
 	local all = rex.session.list_blocks({ session_id = session_id }) or {}
 	for _, b in ipairs(all.blocks or {}) do
@@ -92,21 +70,11 @@ function M.find(session_id, label)
 	end
 end
 
--- フォーカス中ペインの実行中プログラムのcwd(取れなければHOME)
-function M.cwd(ctx)
-	local cwd = os.getenv("HOME") or ""
-	local p = ctx.block_id and rex.block.call("com.superlogical.terminal", "process", { block_id = ctx.block_id })
-	if p and p.foreground and p.foreground.cwd then
-		cwd = p.foreground.cwd
-	end
-	return cwd
-end
-
 -- サイドバーを分割する基準ブロック。フォーカスがフローティングや別タブのペインにあれば、アクティブウィンドウのタイル層から選ぶ。
 local function anchor_block(ctx)
 	local view = rex.session.view({ session_id = ctx.session_id }) or {}
 	local fallback
-	local picked = each_block(view, function(w, layer, b)
+	local picked = util.each_block(view, function(w, layer, b)
 		if w.window_id == view.active_window_id and layer.kind == "tiled" and not is_sidebar(b.label) then
 			if b.block_id == ctx.block_id then
 				return b.block_id
