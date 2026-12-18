@@ -14,7 +14,7 @@ end
 
 -- 表示中の他のサイドバーを隠す
 local function hide_others(ctx, keep_id)
-	local view = rex.session.view({ session_id = ctx.session_id })
+	local view = rex.session.view({ session_id = ctx.session_id }) or {}
 	for _, w in ipairs(view.windows or {}) do
 		for _, layer in ipairs(w.layers or {}) do
 			for _, b in ipairs(layer.blocks or {}) do
@@ -29,7 +29,7 @@ end
 -- サイドバーを探す。
 -- 見つかればblock_id、アクティブウィンドウでフォーカス中か、detachedかを返す。
 function M.find(session_id, label)
-	local view = rex.session.view({ session_id = session_id })
+	local view = rex.session.view({ session_id = session_id }) or {}
 	for _, w in ipairs(view.windows or {}) do
 		for _, layer in ipairs(w.layers or {}) do
 			for _, b in ipairs(layer.blocks or {}) do
@@ -40,7 +40,7 @@ function M.find(session_id, label)
 			end
 		end
 	end
-	local all = rex.session.list_blocks({ session_id = session_id })
+	local all = rex.session.list_blocks({ session_id = session_id }) or {}
 	for _, b in ipairs(all.blocks or {}) do
 		if b.label == label and b.placement ~= "placed" then
 			return b.block_id, false, true
@@ -60,7 +60,7 @@ end
 
 -- サイドバーを分割する基準ブロック。フォーカスがフローティングや別タブのペインにあれば、アクティブウィンドウのタイル層から選ぶ。
 local function anchor_block(ctx)
-	local view = rex.session.view({ session_id = ctx.session_id })
+	local view = rex.session.view({ session_id = ctx.session_id }) or {}
 	for _, w in ipairs(view.windows or {}) do
 		if w.window_id == view.active_window_id then
 			for _, layer in ipairs(w.layers or {}) do
@@ -98,7 +98,7 @@ function M.toggle(ctx, opts)
 			return moved
 		end
 		-- 非表示だった: 右に戻してフォーカス
-		local placed = rex.session.move_block({
+		local placed, err = rex.session.move_block({
 			session_id = ctx.session_id,
 			block_id = id,
 			anchor_block_id = anchor_block(ctx),
@@ -106,6 +106,9 @@ function M.toggle(ctx, opts)
 			side = "after",
 			ratio = M.RATIO,
 		})
+		if not placed then
+			return nil, err
+		end
 		rex.session.focus_block({ block_id = id })
 		hide_others(ctx, id)
 		return placed
