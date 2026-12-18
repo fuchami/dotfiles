@@ -24,7 +24,7 @@ return {
 					command[#command + 1] = w
 				end
 				return sidebar.toggle(ctx, {
-					label = "leaf-" .. words[1],
+					label = sidebar.LEAF_LABEL_PREFIX .. words[1],
 					command = command,
 					cwd = sidebar.cwd(ctx),
 				})

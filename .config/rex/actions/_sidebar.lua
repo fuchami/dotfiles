@@ -1,11 +1,16 @@
 -- 右サイドバーを開く・フォーカス・非表示にする共通処理
 ---@diagnostic disable: undefined-global, undefined-field
 
-local M = { RATIO = 0.7 } -- 左（今のペイン）が70%、サイドバーは30%
+local SIDEBAR_PREFIX = "rex-sidebar:"
+local M = {
+	RATIO = 0.7, -- 左（今のペイン）が70%、サイドバーは30%
+	LEAF_LABEL_PREFIX = SIDEBAR_PREFIX .. "leaf-",
+}
 
 -- 排他表示するサイドバーのラベルかどうか
 local function is_sidebar(label)
-	return label == "nvim-sidebar" or (type(label) == "string" and label:match("^leaf%-") ~= nil)
+	return label == "nvim-sidebar"
+		or (type(label) == "string" and label:sub(1, #SIDEBAR_PREFIX) == SIDEBAR_PREFIX)
 end
 
 -- 表示中の他のサイドバーを隠す（プロセスは生き続ける）
@@ -23,15 +28,15 @@ local function hide_others(ctx, keep_id)
 end
 
 -- サイドバーを探す。
--- 表示中ならblock_idとフォーカス中のblock_id、
--- 非表示（detached）ならblock_idだけを返す。
+-- 見つかればblock_id、アクティブウィンドウでフォーカス中か、detachedかを返す。
 function M.find(session_id, label)
 	local view = rex.session.view({ session_id = session_id })
 	for _, w in ipairs(view.windows or {}) do
 		for _, layer in ipairs(w.layers or {}) do
 			for _, b in ipairs(layer.blocks or {}) do
 				if b.label == label then
-					return b.block_id, w.focused_block_id
+					local focused = w.window_id == view.active_window_id and w.focused_block_id == b.block_id
+					return b.block_id, focused, false
 				end
 			end
 		end
@@ -39,7 +44,7 @@ function M.find(session_id, label)
 	local all = rex.session.list_blocks({ session_id = session_id })
 	for _, b in ipairs(all.blocks or {}) do
 		if b.label == label and b.placement ~= "placed" then
-			return b.block_id
+			return b.block_id, false, true
 		end
 	end
 end
@@ -54,15 +59,41 @@ function M.cwd(ctx)
 	return cwd
 end
 
+-- サイドバーを分割する基準ブロック。フォーカスがフローティングや別タブのペインにあれば、アクティブウィンドウのタイル層から選ぶ。
+local function anchor_block(ctx)
+	local view = rex.session.view({ session_id = ctx.session_id })
+	for _, w in ipairs(view.windows or {}) do
+		if w.window_id == view.active_window_id then
+			for _, layer in ipairs(w.layers or {}) do
+				if layer.kind == "tiled" then
+					local fallback
+					for _, b in ipairs(layer.blocks or {}) do
+						if not is_sidebar(b.label) then
+							if b.block_id == ctx.block_id then
+								return b.block_id
+							end
+							fallback = fallback or b.block_id
+						end
+					end
+					if fallback then
+						return fallback
+					end
+				end
+			end
+		end
+	end
+	return ctx.block_id
+end
+
 -- opts = { label = サイドバーのラベル, command = サイドバーで実行するコマンド配列, cwd = 作業ディレクトリ }
 function M.toggle(ctx, opts)
-	local id, focused = M.find(ctx.session_id, opts.label)
+	local id, focused, detached = M.find(ctx.session_id, opts.label)
 	if id then
-		if focused and focused == id then
+		if focused then
 			-- 表示中でフォーカス中: 非表示にする（プロセスは生き続ける）
 			return rex.session.detach_block({ session_id = ctx.session_id, block_id = id })
-		elseif focused then
-			-- 表示中だが非フォーカス: 移る
+		elseif not detached then
+			-- 表示中（別タブまたは非フォーカス）: 移る
 			local moved = rex.session.focus_block({ block_id = id })
 			hide_others(ctx, id)
 			return moved
@@ -71,7 +102,7 @@ function M.toggle(ctx, opts)
 		local placed = rex.session.move_block({
 			session_id = ctx.session_id,
 			block_id = id,
-			anchor_block_id = ctx.block_id,
+			anchor_block_id = anchor_block(ctx),
 			direction = "horizontal",
 			side = "after",
 			ratio = M.RATIO,
@@ -84,7 +115,7 @@ function M.toggle(ctx, opts)
 	-- 無ければ右に分割して開く
 	local created, err = rex.session.new_split({
 		session_id = ctx.session_id,
-		anchor_id = ctx.block_id,
+		anchor_id = anchor_block(ctx),
 		direction = "horizontal",
 		side = "after",
 		ratio = M.RATIO,
