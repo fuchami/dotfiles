@@ -3,6 +3,25 @@
 
 local M = { RATIO = 0.7 } -- 左（今のペイン）が70%、サイドバーは30%
 
+-- 排他表示するサイドバーのラベルかどうか
+local function is_sidebar(label)
+	return label == "nvim-sidebar" or (type(label) == "string" and label:match("^leaf%-") ~= nil)
+end
+
+-- 表示中の他のサイドバーを隠す（プロセスは生き続ける）
+local function hide_others(ctx, keep_id)
+	local view = rex.session.view({ session_id = ctx.session_id })
+	for _, w in ipairs(view.windows or {}) do
+		for _, layer in ipairs(w.layers or {}) do
+			for _, b in ipairs(layer.blocks or {}) do
+				if b.block_id ~= keep_id and is_sidebar(b.label) then
+					rex.session.detach_block({ session_id = ctx.session_id, block_id = b.block_id })
+				end
+			end
+		end
+	end
+end
+
 -- サイドバーを探す。
 -- 表示中ならblock_idとフォーカス中のblock_id、
 -- 非表示（detached）ならblock_idだけを返す。
@@ -44,7 +63,9 @@ function M.toggle(ctx, opts)
 			return rex.session.detach_block({ session_id = ctx.session_id, block_id = id })
 		elseif focused then
 			-- 表示中だが非フォーカス: 移る
-			return rex.session.focus_block({ block_id = id })
+			local moved = rex.session.focus_block({ block_id = id })
+			hide_others(ctx, id)
+			return moved
 		end
 		-- 非表示だった: 右に戻してフォーカス
 		local placed = rex.session.move_block({
@@ -56,11 +77,12 @@ function M.toggle(ctx, opts)
 			ratio = M.RATIO,
 		})
 		rex.session.focus_block({ block_id = id })
+		hide_others(ctx, id)
 		return placed
 	end
 
 	-- 無ければ右に分割して開く
-	return rex.session.new_split({
+	local created, err = rex.session.new_split({
 		session_id = ctx.session_id,
 		anchor_id = ctx.block_id,
 		direction = "horizontal",
@@ -73,6 +95,10 @@ function M.toggle(ctx, opts)
 			options = { command = opts.command, cwd = opts.cwd },
 		}),
 	})
+	if created then
+		hide_others(ctx, created.block_ids and created.block_ids[1])
+	end
+	return created, err
 end
 
 return M
