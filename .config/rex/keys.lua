@@ -2,7 +2,7 @@
 
 local leader = "ctrl+q"
 
--- Prefix Sequence
+-- Leader Sequence
 rex.bind(leader .. ">x", "pane.close")
 rex.bind(leader .. ">z", "pane.zoom")
 rex.bind(leader .. ">-", "pane.split", { direction = "down" })
