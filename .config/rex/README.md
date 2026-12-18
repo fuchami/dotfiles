@@ -7,15 +7,15 @@ document: https://www.superlogical.com/rex/docs/customize/config
 プラグインは[Amber](https://github.com/rawnly/amber)で管理。
 
 ```sh
-amber           # プラグインウィンドウ（ctrl+q p）
+amber           # プラグインウィンドウ(ctrl+q p)
 amber install   # plugins/ に追加したプラグインを取得
 amber update    # 更新
 amber list      # 状態一覧
 amber doctor    # 診断
 ```
 
-`rex-fzf-links`はホスト側にfzf（0.46以上）が必要。
-`rex-workspaces`はAmberのビルドでCLIを`~/.local/share/rex/plugins/.amber/bin`に入れる（Goが必要）。
+`rex-fzf-links`はホスト側にfzf(0.46以上)が必要。
+`rex-workspaces`はAmberのビルドでCLIを`~/.local/share/rex/plugins/.amber/bin`に入れる(Goが必要)。
 
 設定を変えたら反映・確認は:
 
@@ -35,15 +35,15 @@ rex keymap         # 読み込み済みバインド一覧
 | キー                         | 動作                                                                                 |
 |------------------------------|--------------------------------------------------------------------------------------|
 | `ctrl+q x`                   | ペインを閉じる                                                                       |
-| `ctrl+q z`                   | ペインのzoom（最大化 / 復元）                                                        |
+| `ctrl+q z`                   | ペインのzoom(最大化 / 復元)                                                        |
 | `ctrl+q -`                   | 下に分割                                                                             |
-| `ctrl+q shift+\`             | 右に分割（`ctrl+q \`でも同じ）                                                       |
+| `ctrl+q shift+\`             | 右に分割(`ctrl+q \`でも同じ)                                                       |
 | `ctrl+q [`                   | コピーモードに入る                                                                   |
 | `ctrl+q h` `j` `k` `l`       | ペインのフォーカス移動                                                               |
 | `ctrl+q shift+h` `j` `k` `l` | ペインを左 / 下 / 上 / 右へ移動                                                      |
-| `ctrl+q r`                   | リサイズモードに入る（下記）                                                         |
+| `ctrl+q r`                   | リサイズモードに入る(下記)                                                         |
 | `ctrl+q s`                   | セッションをリネーム                                                                 |
-| `ctrl+q space`               | **fzf-links**: ペイン内のリンクをfzfで選んで開く（ctrl-yでコピー）                  |
+| `ctrl+q space`               | **fzf-links**: ペイン内のリンクをfzfで選んで開く(ctrl-yでコピー)                  |
 | `ctrl+q u`                   | **fzf-links**: 最新のリンクを開く                                                    |
 | `ctrl+q o`                   | **workspaces**: リポジトリを選び、そのセッション/worktreeを開く                     |
 | `ctrl+q w`                   | **workspaces**: フォーカス中のリポジトリに新しいworktreeタブを作る                  |
@@ -51,7 +51,7 @@ rex keymap         # 読み込み済みバインド一覧
 | `ctrl+q p`                   | **Amber**: プラグインウィンドウを開く                                                |
 
 
-### リサイズモード（`ctrl+q r`で開始）
+### リサイズモード(`ctrl+q r`で開始)
 
 
 | キー                                    | 動作                          |
@@ -60,7 +60,7 @@ rex keymap         # 読み込み済みバインド一覧
 | `shift+h` `shift+j` `shift+k` `shift+l` | 同じく10%                     |
 | `enter` / `esc`                         | モードを抜ける                |
 
-モード中はexclusive（他のキー入力は端末へ渡らない）。
+モード中はexclusive(他のキー入力は端末へ渡らない)。
 
 ### 直接キー(リーダーなし)
 
@@ -72,8 +72,8 @@ rex keymap         # 読み込み済みバインド一覧
 | `cmd+i` | **leaf**: 右サイドバーをトグル。`leaf open`(最近の文書ピッカー)を開く |
 | `cmd+o` | **leaf**: 右サイドバーに`leaf pr`(PR・Issue一覧)を表示 |
 | `cmd+b` | **leaf**: 右サイドバーに`leaf browser`(ブラウザ)を表示 |
-| `ctrl+hjkl` | ペイン移動。Neovimがフォーカス中ならNeovimウィンドウへフォワード（smart-splits-backend-rex連携）                   |
-| `ctrl+alt+hjkl` | ペインのリサイズ。Neovim内で端に達するとRexペインをリサイズ（Rex側のbindは不要。`ctrl+q r`のリサイズモードは任意のペイン用） |
+| `ctrl+hjkl` | ペイン移動。Neovimがフォーカス中ならNeovimウィンドウへフォワード(smart-splits-backend-rex連携)                   |
+| `ctrl+alt+hjkl` | ペインのリサイズ。Neovim内で端に達するとRexペインをリサイズ(Rex側のbindは不要。`ctrl+q r`のリサイズモードは任意のペイン用) |
 
 nvimとleafのサイドバーは排他表示で、同時に表示されるのはいずれか1つだけ。
 
