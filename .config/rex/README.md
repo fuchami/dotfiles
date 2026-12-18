@@ -70,7 +70,7 @@ rex keymap         # 読み込み済みバインド一覧
 | `cmd+g`     | **lazygit**: フローティングペインで開く。cwdがgitリポジトリ外の`$HOME`配下なら`yadm enter lazygit`でdotfilesを開く |
 | `cmd+l`     | **leaf**: 右サイドバーをトグル。`leaf open`（最近の文書ピッカー）を開く |
 | `cmd+shift+r` | **leaf**: 右サイドバーに `leaf pr`（PR・Issue一覧）を表示 |
-| `cmd+shift+b` | **leaf**: 右サイドバーに `leaf browser`（ブラウザ）を表示 |
+| `cmd+b` | **leaf**: 右サイドバーに `leaf browser`（ブラウザ）を表示 |
 | `ctrl+hjkl` | ペイン移動。Neovimがフォーカス中ならNeovimウィンドウへフォワード（smart-splits-backend-rex連携）                   |
 | `ctrl+alt+hjkl` | ペインのリサイズ。Neovim内で端に達するとRexペインをリサイズ（Rex側のbindは不要。`ctrl+q r`のリサイズモードは任意のペイン用） |
 

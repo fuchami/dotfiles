@@ -46,7 +46,7 @@ rex.bind("cmd+g", "lazygit_popup")
 rex.bind("cmd+e", "nvim_sidebar")
 rex.bind("cmd+l", "leaf_toggle", {})
 rex.bind("cmd+shift+r", "leaf_toggle", { command = "pr" })
-rex.bind("cmd+shift+b", "leaf_toggle", { command = "browser" })
+rex.bind("cmd+b", "leaf_toggle", { command = "browser" })
 
 -- rex-workspaces
 rex.bind(prefix .. ">o", "workspaces_open_repo")
