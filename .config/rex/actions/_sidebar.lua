@@ -9,11 +9,10 @@ local M = {
 
 -- 排他表示するサイドバーのラベルかどうか
 local function is_sidebar(label)
-	return label == "nvim-sidebar"
-		or (type(label) == "string" and label:sub(1, #SIDEBAR_PREFIX) == SIDEBAR_PREFIX)
+	return type(label) == "string" and label:sub(1, #SIDEBAR_PREFIX) == SIDEBAR_PREFIX
 end
 
--- 表示中の他のサイドバーを隠す（プロセスは生き続ける）
+-- 表示中の他のサイドバーを隠す
 local function hide_others(ctx, keep_id)
 	local view = rex.session.view({ session_id = ctx.session_id })
 	for _, w in ipairs(view.windows or {}) do

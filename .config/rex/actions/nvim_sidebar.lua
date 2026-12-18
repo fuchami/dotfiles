@@ -11,7 +11,7 @@ return {
 			title = "Neovim: 右サイドバーをトグル",
 			run = function(ctx)
 				return sidebar.toggle(ctx, {
-					label = "nvim-sidebar",
+					label = "rex-sidebar:nvim",
 					command = { "nvim" },
 					cwd = sidebar.cwd(ctx),
 				})
