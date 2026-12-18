@@ -14,14 +14,17 @@ return {
 			run = function(ctx, args)
 				local command = { "leaf" }
 				local subcommand
+
 				for w in ((args and args.command or ""):gmatch("%S+")) do
 					command[#command + 1] = w
 					subcommand = subcommand or w
 				end
+
 				if not subcommand then
 					subcommand = "open"
 					command[#command + 1] = subcommand
 				end
+
 				return sidebar.toggle(ctx, {
 					label = sidebar.LEAF_LABEL_PREFIX .. subcommand,
 					command = command,

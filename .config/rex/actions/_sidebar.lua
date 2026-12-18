@@ -12,33 +12,44 @@ local function is_sidebar(label)
 	return type(label) == "string" and label:sub(1, #SIDEBAR_PREFIX) == SIDEBAR_PREFIX
 end
 
--- 表示中の他のサイドバーを隠す
-local function hide_others(ctx, keep_id)
-	local view = rex.session.view({ session_id = ctx.session_id }) or {}
+-- viewの全ブロックを順に走査し、fnがnil以外を返したらその値を返す
+local function each_block(view, fn)
 	for _, w in ipairs(view.windows or {}) do
 		for _, layer in ipairs(w.layers or {}) do
 			for _, b in ipairs(layer.blocks or {}) do
-				if b.block_id ~= keep_id and is_sidebar(b.label) then
-					rex.session.detach_block({ session_id = ctx.session_id, block_id = b.block_id })
+				local result = fn(w, layer, b)
+				if result ~= nil then
+					return result
 				end
 			end
 		end
 	end
 end
 
+-- 表示中の他のサイドバーを隠す
+local function hide_others(ctx, keep_id)
+	local view = rex.session.view({ session_id = ctx.session_id }) or {}
+	each_block(view, function(_, _, b)
+		if b.block_id ~= keep_id and is_sidebar(b.label) then
+			rex.session.detach_block({ session_id = ctx.session_id, block_id = b.block_id })
+		end
+	end)
+end
+
 -- サイドバーを探す。
 -- 見つかればblock_id、アクティブウィンドウでフォーカス中か、detachedかを返す。
 function M.find(session_id, label)
 	local view = rex.session.view({ session_id = session_id }) or {}
-	for _, w in ipairs(view.windows or {}) do
-		for _, layer in ipairs(w.layers or {}) do
-			for _, b in ipairs(layer.blocks or {}) do
-				if b.label == label then
-					local focused = w.window_id == view.active_window_id and w.focused_block_id == b.block_id
-					return b.block_id, focused, false
-				end
-			end
+	local found = each_block(view, function(w, _, b)
+		if b.label == label then
+			return {
+				block_id = b.block_id,
+				focused = w.window_id == view.active_window_id and w.focused_block_id == b.block_id,
+			}
 		end
+	end)
+	if found then
+		return found.block_id, found.focused, false
 	end
 	local all = rex.session.list_blocks({ session_id = session_id }) or {}
 	for _, b in ipairs(all.blocks or {}) do
@@ -61,27 +72,16 @@ end
 -- サイドバーを分割する基準ブロック。フォーカスがフローティングや別タブのペインにあれば、アクティブウィンドウのタイル層から選ぶ。
 local function anchor_block(ctx)
 	local view = rex.session.view({ session_id = ctx.session_id }) or {}
-	for _, w in ipairs(view.windows or {}) do
-		if w.window_id == view.active_window_id then
-			for _, layer in ipairs(w.layers or {}) do
-				if layer.kind == "tiled" then
-					local fallback
-					for _, b in ipairs(layer.blocks or {}) do
-						if not is_sidebar(b.label) then
-							if b.block_id == ctx.block_id then
-								return b.block_id
-							end
-							fallback = fallback or b.block_id
-						end
-					end
-					if fallback then
-						return fallback
-					end
-				end
+	local fallback
+	local picked = each_block(view, function(w, layer, b)
+		if w.window_id == view.active_window_id and layer.kind == "tiled" and not is_sidebar(b.label) then
+			if b.block_id == ctx.block_id then
+				return b.block_id
 			end
+			fallback = fallback or b.block_id
 		end
-	end
-	return ctx.block_id
+	end)
+	return picked or fallback or ctx.block_id
 end
 
 -- opts = { label = サイドバーのラベル, command = サイドバーで実行するコマンド配列, cwd = 作業ディレクトリ }
@@ -97,6 +97,7 @@ function M.toggle(ctx, opts)
 			hide_others(ctx, id)
 			return moved
 		end
+
 		-- 非表示だった: 右に戻してフォーカス
 		local placed, err = rex.session.move_block({
 			session_id = ctx.session_id,
@@ -106,9 +107,11 @@ function M.toggle(ctx, opts)
 			side = "after",
 			ratio = M.RATIO,
 		})
+
 		if not placed then
 			return nil, err
 		end
+
 		rex.session.focus_block({ block_id = id })
 		hide_others(ctx, id)
 		return placed
