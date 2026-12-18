@@ -1,4 +1,4 @@
--- leaf_toggle: 右サイドバーのleafを開く・フォーカス・非表示
+-- leaf_sidebar: 右サイドバーのleafを開く・フォーカス・非表示
 ---@diagnostic disable: undefined-global, undefined-field
 
 local sidebar = require("actions._sidebar")
@@ -7,7 +7,7 @@ return {
 	category = "Tools",
 	actions = {
 		{
-			name = "leaf_toggle",
+			name = "leaf_sidebar",
 			title = "Leaf: 右サイドバーをトグル",
 			description = "leafを右サイドバーで開く。command省略時はleaf open（最近の文書ピッカー）、prやbrowserを指定できる。",
 			args = { command = "string?" },

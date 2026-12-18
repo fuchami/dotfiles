@@ -44,9 +44,9 @@ rex.bind(prefix .. ">s", "session.rename")
 rex.bind(prefix .. ">p", "amber")
 rex.bind("cmd+g", "lazygit_popup")
 rex.bind("cmd+e", "nvim_sidebar")
-rex.bind("cmd+i", "leaf_toggle", {})
-rex.bind("cmd+o", "leaf_toggle", { command = "pr" })
-rex.bind("cmd+b", "leaf_toggle", { command = "browser" })
+rex.bind("cmd+i", "leaf_sidebar", {})
+rex.bind("cmd+o", "leaf_sidebar", { command = "pr" })
+rex.bind("cmd+b", "leaf_sidebar", { command = "browser" })
 
 -- rex-workspaces
 rex.bind(prefix .. ">o", "workspaces_open_repo")
