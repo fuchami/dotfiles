@@ -5,7 +5,7 @@ return {
 	main = "rex-workspaces",
 	build = '"$HOME/.local/share/mise/shims/go" build -ldflags "$(scripts/ldflags.sh)" -o "$AMBER_BIN_DIR/rex-workspaces" .',
 	opts = {
-		-- Rex のアクション内 PATH には .amber/bin が無いので絶対パスで渡す
+		-- Rexのアクション内PATHには.amber/binが無いので絶対パスで渡す
 		bin = os.getenv("HOME") .. "/.local/share/rex/plugins/.amber/bin/rex-workspaces",
 		repos = { os.getenv("HOME") .. "/.local/share/mise/shims/ghq", "list", "--full-path" },
 		layout = function(wt)

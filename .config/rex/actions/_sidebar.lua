@@ -1,11 +1,11 @@
 -- 右サイドバーを開く・フォーカス・非表示にする共通処理
 ---@diagnostic disable: undefined-global, undefined-field
 
-local M = { RATIO = 0.7 } -- 左（今のペイン）が 70%、サイドバーは 30%
+local M = { RATIO = 0.7 } -- 左（今のペイン）が70%、サイドバーは30%
 
 -- サイドバーを探す。
--- 表示中なら block_id とフォーカス中の block_id、
--- 非表示（detached）なら block_id だけを返す。
+-- 表示中ならblock_idとフォーカス中のblock_id、
+-- 非表示（detached）ならblock_idだけを返す。
 function M.find(session_id, label)
 	local view = rex.session.view({ session_id = session_id })
 	for _, w in ipairs(view.windows or {}) do
@@ -25,7 +25,7 @@ function M.find(session_id, label)
 	end
 end
 
--- フォーカス中ペインの実行中プログラムの cwd（取れなければ HOME）
+-- フォーカス中ペインの実行中プログラムのcwd（取れなければHOME）
 function M.cwd(ctx)
 	local cwd = os.getenv("HOME") or ""
 	local p = ctx.block_id and rex.block.call("com.superlogical.terminal", "process", { block_id = ctx.block_id })

@@ -1,8 +1,7 @@
--- leaf_toggle: 右サイドバーの leaf を開く・フォーカス・非表示
+-- leaf_toggle: 右サイドバーのleafを開く・フォーカス・非表示
 ---@diagnostic disable: undefined-global, undefined-field
 
-local dir = debug.getinfo(1, "S").source:match("^@?(.*/)") or "./"
-local sidebar = dofile(dir .. "_sidebar.lua")
+local sidebar = require("actions._sidebar")
 
 return {
 	category = "Tools",
@@ -10,7 +9,7 @@ return {
 		{
 			name = "leaf_toggle",
 			title = "Leaf: 右サイドバーをトグル",
-			description = "leaf を右サイドバーで開く。command 省略時は leaf open（最近の文書ピッカー）、pr / browser を指定できる。",
+			description = "leafを右サイドバーで開く。command省略時はleaf open（最近の文書ピッカー）、prやbrowserを指定できる。",
 			args = { command = "string?" },
 			run = function(ctx, args)
 				local words = {}

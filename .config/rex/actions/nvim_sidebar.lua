@@ -1,8 +1,7 @@
--- nvim_sidebar: 右サイドバーの Neovim を開く・フォーカス・非表示
+-- nvim_sidebar: 右サイドバーのNeovimを開く・フォーカス・非表示
 ---@diagnostic disable: undefined-global, undefined-field
 
-local dir = debug.getinfo(1, "S").source:match("^@?(.*/)") or "./"
-local sidebar = dofile(dir .. "_sidebar.lua")
+local sidebar = require("actions._sidebar")
 
 return {
 	category = "Tools",
