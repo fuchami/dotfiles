@@ -31,7 +31,8 @@
     "@dietrichgebert/ponytail"
   ],
   "experimental": {
-    "todo": true
+    "todo": true,
+    "mcp_apps": true
   },
   "mcp": {
     "servers": {
