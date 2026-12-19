@@ -17,16 +17,21 @@ local actions = {
 
 			local cwd = util.cwd(ctx)
 
-			-- git管理下か判定。アクション内のexecはサーバーPATH(/usr/bin等)で動き、gitはそこで解決される
-			-- 非リポジトリでもrは返る(exit 128・stdout空)ので、rの有無で判定不能と非リポジトリを区別する
-			local r = rex.exec({ "git", "-C", cwd, "rev-parse", "--is-inside-work-tree" })
-			local home = os.getenv("HOME") or ""
-			local in_home = cwd == home or cwd:sub(1, #home + 1) == home .. "/"
-			local command = { "lazygit" }
-			if r and in_home and not r.stdout:find("true") then
-				-- home配下で実リポジトリがない=dotfiles(yadm)。yadmがGIT_WORK_TREE=homeを設定したサブシェルで開く
-				command = { "yadm", "enter", "lazygit" }
-			end
+			-- アクションはMacアプリ側で動くことがあり、rex.execはクライアント側PATH・HOMEになる。
+			-- git判定とyadm起動はセッション側ホストのシェルに任せる。
+			local command = {
+				"sh",
+				"-c",
+				[[
+if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+	exec lazygit
+fi
+case "$PWD" in
+	"$HOME"|"$HOME"/*) exec yadm enter lazygit ;;
+esac
+exec lazygit
+]],
+			}
 
 			return rex.session.new_layer({
 				session_id = ctx.session_id,
