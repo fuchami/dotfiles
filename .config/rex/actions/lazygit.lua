@@ -17,20 +17,12 @@ local actions = {
 
 			local cwd = util.cwd(ctx)
 
-			-- アクションはMacアプリ側で動くことがあり、rex.execはクライアント側PATH・HOMEになる。
-			-- git判定とyadm起動はセッション側ホストのシェルに任せる。
+			-- Macアプリのアクションはクライアント側で動くため、git判定はセッション側のshに任せる
+			-- $HOME配下でgit管理外=dotfiles(yadm)、それ以外は通常のlazygit
 			local command = {
 				"sh",
 				"-c",
-				[[
-if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
-	exec lazygit
-fi
-case "$PWD" in
-	"$HOME"|"$HOME"/*) exec yadm enter lazygit ;;
-esac
-exec lazygit
-]],
+				'case "$PWD" in "$HOME"|"$HOME"/*) git rev-parse --is-inside-work-tree >/dev/null 2>&1 || exec yadm enter lazygit;; esac; exec lazygit',
 			}
 
 			return rex.session.new_layer({
