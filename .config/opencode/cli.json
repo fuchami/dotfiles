@@ -35,7 +35,8 @@
     "@streetturtle/opencode-session-tokens",
     "@streetturtle/opencode-current-model",
     "opencode-subagent-statusline",
-    "@streetturtle/opencode-recap"
+    "@streetturtle/opencode-recap",
+    "@dukelog/opencode-osc7577@latest"
   ],
   "tabs": {
     "enabled": false,
