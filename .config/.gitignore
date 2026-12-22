@@ -7,3 +7,6 @@ gh/hosts.yml
 gh/github-revovery-codes.txt
 opencode/service.json
 opencode/tui-plugins/
+
+.env
+.secrets/
