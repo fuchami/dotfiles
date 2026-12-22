@@ -45,14 +45,39 @@ leaf=$(command -v leaf 2>/dev/null || true)
 -- Runs leaf on the host, installing it with cargo when it isn't there.
 local BOOTSTRAP = HOST_LEAF .. [[
 if [ ! -x "$leaf" ]; then
+  install_source=${LEAF_REX_INSTALL_SOURCE:-registry}
+  case "$install_source" in
+    registry|github-first) ;;
+    none)
+      printf 'Automatic installation is off. Install Leaf on the host and retry.\n'
+      printf 'Press enter to close.'; read -r _; exit 1 ;;
+    *)
+      printf 'Set LEAF_REX_INSTALL_SOURCE to registry, github-first or none on the host and retry.\n'
+      printf 'Press enter to close.'; read -r _; exit 1 ;;
+  esac
   cargo=$(command -v cargo 2>/dev/null || echo "$HOME/.cargo/bin/cargo")
   if [ ! -x "$cargo" ]; then
     printf 'leaf isn'"'"'t on %s, and cargo isn'"'"'t either.\n' "$(uname -n)"
-    printf 'Install Rust from https://rustup.rs, then: cargo install leaf-reader\n'
+    printf 'Install Rust from https://rustup.rs, then retry. Or install Leaf on the host first.\n'
     printf 'Press enter to close.'; read -r _; exit 1
   fi
-  printf 'leaf isn'"'"'t on %s yet. Installing it with cargo install leaf-reader…\n' "$(uname -n)"
-  if ! "$cargo" install leaf-reader; then
+  install_leaf() {
+    if [ "$install_source" = github-first ]; then
+      repo=https://github.com/DeepanshuMishraa/leaf
+      if command -v curl >/dev/null 2>&1 &&
+         release=$(curl -q --proto '=https' -fsSIL --max-time 10 -o /dev/null -w '%{url_effective}' "$repo/releases/latest"); then
+        tag=${release##*/}
+        if [ "$release" = "$repo/releases/tag/$tag" ] && printf '%s\n' "$tag" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$'; then
+          printf 'Installing leaf %s on %s with Cargo…\n' "$tag" "$(uname -n)"
+          "$cargo" install leaf-reader --locked --git "$repo" --tag "$tag" && return 0
+        fi
+      fi
+      printf 'Could not install the GitHub release. The registry version may be older.\n'
+    fi
+    printf 'Installing leaf on %s from the Cargo registry…\n' "$(uname -n)"
+    "$cargo" install leaf-reader
+  }
+  if ! install_leaf; then
     printf '\nleaf couldn'"'"'t be built here. The output above says why.\n'
     printf 'Press enter to close.'; read -r _; exit 1
   fi
@@ -91,6 +116,13 @@ local function trust_resume()
   for i, path in ipairs(file) do
     rules["leaf-file-" .. i] = { { "leaf", path } }
     rules["leaf-open-" .. i] = { { "leaf", "open", path } }
+    -- `leaf open --browser report.pdf` and the like pick a viewer for one file.
+    rules["leaf-viewer-" .. i] = {
+      { "leaf", "--browser", path },
+      { "leaf", "--reader", path },
+      { "leaf", "open", "--browser", path },
+      { "leaf", "open", "--reader", path },
+    }
     rules["leaf-git-" .. i] = { { "leaf", "git", path } }
     rules["leaf-board-" .. i] = { { "leaf", "board", path } }
   end
@@ -185,7 +217,7 @@ function M.setup(opts)
     local _, err = rex.exec.start(argv("rex", "place", ctx.block_id, label, "--", ...),
       { env = merged, detach = true })
     if err ~= nil then
-      error("leaf: couldn't start leaf (" .. tostring(err) .. "). Install it with `cargo install leaf-reader`.", 0)
+      error("leaf: couldn't start leaf (" .. tostring(err) .. "). Install it with `cargo install leaf-reader --locked --git https://github.com/DeepanshuMishraa/leaf`.", 0)
     end
   end
 
@@ -383,6 +415,7 @@ function M.setup(opts)
           id = item.id,
           title = item.id,
           subtitle = type(item.description) == "string" and item.description:gsub("%c", " ") or "",
+          prompts = type(item.prompts) == "table" and item.prompts or {},
         }
       end
     end
@@ -597,15 +630,49 @@ exit "$status"
       open_pane(ctx, label, argv("extension", "--rex-pane", ...), cwd(ctx))
     end
 
-    local function run_extension(ctx, id)
+    local function run_extension(ctx, id, args)
+      args = args or {}
       if ctx.server ~= nil then
         local run = HOST_LEAF .. 'exec "$leaf" extension run "$@"'
-        open_pane(ctx, id or "extension", hold_on_failure({ "sh", "-c", run, "leaf", id }), cwd(ctx))
+        local command = { "sh", "-c", run, "leaf", id }
+        for _, arg in ipairs(args) do command[#command + 1] = arg end
+        open_pane(ctx, id or "extension", hold_on_failure(command), cwd(ctx))
       elseif id then
-        open_local_extension(ctx, id, "run", id)
+        local command = argv("extension", "--rex-pane", "run", id)
+        for _, arg in ipairs(args) do command[#command + 1] = arg end
+        open_pane(ctx, id, command, cwd(ctx))
       else
         open_local_extension(ctx, "extension", "run")
       end
+    end
+
+    -- The palette passes no arguments, so it asks the questions the
+    -- extension's manifest lists under `prompts`, in order. A nonempty answer
+    -- becomes `--<name> <answer>`. Without palette prompts, or when one can't
+    -- be shown, the extension runs without them and says what it needs.
+    -- Returns nil when the person cancels.
+    local function prompt_args(command)
+      local args = {}
+      if #command.prompts == 0 or not can_ask() then return args end
+      for _, prompt in ipairs(command.prompts) do
+        if type(prompt) == "table" and type(prompt.name) == "string" and type(prompt.title) == "string" then
+          local spec = {
+            title = command.id .. ": " .. prompt.title,
+            placeholder = type(prompt.placeholder) == "string" and prompt.placeholder or nil,
+          }
+          if type(prompt.choices) == "table" and #prompt.choices > 0 then
+            spec.items = prompt.choices
+          end
+          local answer, reason = ask(spec)
+          if reason == "fallback" then return args end
+          if answer == nil then return nil end
+          if type(answer) == "string" and answer:match("%S") then
+            args[#args + 1] = "--" .. prompt.name
+            args[#args + 1] = answer:match("^%s*(.-)%s*$")
+          end
+        end
+      end
+      return args
     end
 
     for _, command in ipairs(commands) do
@@ -617,7 +684,11 @@ exit "$status"
         description = command.subtitle,
         category = "Leaf",
         keywords = "leaf extension community " .. id,
-        run = function(ctx) run_extension(ctx, id) end,
+        run = function(ctx)
+          local args = prompt_args(command)
+          if args == nil then return end
+          run_extension(ctx, id, args)
+        end,
       })
     end
 
@@ -660,7 +731,9 @@ exit "$status"
         end
         for _, item in ipairs(commands) do
           if item.id == id then
-            return run_extension(ctx, id)
+            local args = prompt_args(item)
+            if args == nil then return end
+            return run_extension(ctx, id, args)
           end
         end
       end,
