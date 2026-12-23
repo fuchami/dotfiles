@@ -1,0 +1,20 @@
+[reader]
+max_width = 120
+max_image_rows = 60
+colorful_markdown = true
+hide_link_urls = true
+
+[outline]
+
+[diff]
+layout = "split"
+wrap = true
+
+[keys.reader]
+quit = ["q"]
+
+[keys.diff]
+
+[keys.git]
+force_push = []
+force_delete_branch = []
