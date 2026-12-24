@@ -44,23 +44,41 @@ local function minimize(ctx, block_id, layer_id, layer_kind, state)
 	return minimized
 end
 
--- 表示中の他のサイドバーを隠す
-local function hide_others(ctx, keep_id)
+-- 対象ウィンドウ: ctx.block_idが属するウィンドウ。無ければアクティブウィンドウ
+local function target_window(view, ctx)
+	local found = util.each_block(view, function(w, _, b)
+		if b.block_id == ctx.block_id then
+			return w.window_id
+		end
+	end)
+	return found or view.active_window_id
+end
+
+-- 表示中の他のサイドバーを同じウィンドウ内で隠す
+local function hide_others(ctx, window_id, keep_id)
 	local view = rex.session.view({ session_id = ctx.session_id }) or {}
-	util.each_block(view, function(_, layer, b)
-		if b.block_id ~= keep_id and is_sidebar(b.label) then
+	util.each_block(view, function(w, layer, b)
+		if w.window_id == window_id and b.block_id ~= keep_id and is_sidebar(b.label) then
 			minimize(ctx, b.block_id, layer.layer_id, layer.kind, layer.state)
 		end
 	end)
 end
 
--- サイドバーを探す。
+-- 対象ウィンドウ内でサイドバーを探す。
 -- 見つかればblock_id、フォーカス中か、detachedかを返す。表示中ならlayer_id、layerのkind、stateも返す。
-function M.find(session_id, label)
+function M.find(session_id, window_id, label)
 	local view = rex.session.view({ session_id = session_id }) or {}
-	local found = util.find_block(view, label)
-	if found then
-		return found.block_id, found.focused, false, found.layer_id, found.kind, found.state
+	for _, w in ipairs(view.windows or {}) do
+		if w.window_id == window_id then
+			for _, layer in ipairs(w.layers or {}) do
+				for _, b in ipairs(layer.blocks or {}) do
+					if b.label == label then
+						local focused = w.window_id == view.active_window_id and w.focused_block_id == b.block_id
+						return b.block_id, focused, false, layer.layer_id, layer.kind, layer.state
+					end
+				end
+			end
+		end
 	end
 	local all = rex.session.list_blocks({ session_id = session_id }) or {}
 	for _, b in ipairs(all.blocks or {}) do
@@ -70,12 +88,11 @@ function M.find(session_id, label)
 	end
 end
 
--- サイドバーを分割する基準ブロック。フォーカスがフローティングや別タブのペインにあれば、アクティブウィンドウのタイル層から選ぶ。
-local function anchor_block(ctx)
-	local view = rex.session.view({ session_id = ctx.session_id }) or {}
+-- サイドバーを分割する基準ブロック。対象ウィンドウのタイル層から選ぶ。
+local function anchor_block(view, ctx, window_id)
 	local fallback
 	local picked = util.each_block(view, function(w, layer, b)
-		if w.window_id == view.active_window_id and layer.kind == "tiled" and not is_sidebar(b.label) then
+		if w.window_id == window_id and layer.kind == "tiled" and not is_sidebar(b.label) then
 			if b.block_id == ctx.block_id then
 				return b.block_id
 			end
@@ -87,13 +104,15 @@ end
 
 -- opts = { label = サイドバーのラベル, command = サイドバーで実行するコマンド配列, cwd = 作業ディレクトリ }
 function M.toggle(ctx, opts)
-	local id, focused, detached, layer_id, layer_kind, state = M.find(ctx.session_id, opts.label)
+	local view = rex.session.view({ session_id = ctx.session_id }) or {}
+	local window_id = target_window(view, ctx)
+	local id, focused, detached, layer_id, layer_kind, state = M.find(ctx.session_id, window_id, opts.label)
 	if id then
 		if focused then
 			-- 表示中でフォーカス中: 右下カプセルへ最小化する(プロセスは生き続ける)
 			return minimize(ctx, id, layer_id, layer_kind, state)
 		elseif not detached and state ~= "minimized" then
-			-- 表示中(別タブまたは非フォーカス): 移る
+			-- 表示中(同じウィンドウの非フォーカス): 移る
 			if layer_kind == "floating" then
 				local raised, err = rex.session.raise_layer({ session_id = ctx.session_id, layer_id = layer_id })
 				if not raised then
@@ -101,7 +120,7 @@ function M.toggle(ctx, opts)
 				end
 			end
 			local moved = rex.session.focus_block({ block_id = id })
-			hide_others(ctx, id)
+			hide_others(ctx, window_id, id)
 			return moved
 		end
 
@@ -109,7 +128,7 @@ function M.toggle(ctx, opts)
 		local placed, err = rex.session.move_block({
 			session_id = ctx.session_id,
 			block_id = id,
-			anchor_block_id = anchor_block(ctx),
+			anchor_block_id = anchor_block(view, ctx, window_id),
 			direction = "horizontal",
 			side = "after",
 			ratio = M.RATIO,
@@ -120,14 +139,14 @@ function M.toggle(ctx, opts)
 		end
 
 		rex.session.focus_block({ block_id = id })
-		hide_others(ctx, id)
+		hide_others(ctx, window_id, id)
 		return placed
 	end
 
 	-- 無ければ右に分割して開く
 	local created, err = rex.session.new_split({
 		session_id = ctx.session_id,
-		anchor_id = anchor_block(ctx),
+		anchor_id = anchor_block(view, ctx, window_id),
 		direction = "horizontal",
 		side = "after",
 		ratio = M.RATIO,
@@ -139,7 +158,7 @@ function M.toggle(ctx, opts)
 		}),
 	})
 	if created then
-		hide_others(ctx, created.block_ids and created.block_ids[1])
+		hide_others(ctx, window_id, created.block_ids and created.block_ids[1])
 	end
 	return created, err
 end
